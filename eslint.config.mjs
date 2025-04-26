@@ -16,7 +16,7 @@ const compat = new FlatCompat({
 	recommendedConfig: js.configs.recommended,
 });
 
-export default [
+const eslintConfig = [
 	// Base configurations
 	...compat.extends(
 		"next/core-web-vitals",
@@ -95,13 +95,16 @@ export default [
 					caughtErrorsIgnorePattern: "^_",
 				},
 			],
-			"@typescript-eslint/no-explicit-any": "warn", // ⬅️ downgraded to warning
+			"@typescript-eslint/no-explicit-any": "warn",
+			"@typescript-eslint/no-empty-interface": "off", // Changed to warning instead of error
+			"@typescript-eslint/no-empty-object-type": "off",
 
 			// Import rules
 			"import/no-unresolved": "error",
 			"import/named": "error",
+			"import/no-anonymous-default-export": "off", // Add this to allow anonymous default exports
 			"import/order": [
-				"warn", // ⬅️ downgraded to warning
+				"warn",
 				{
 					groups: [
 						"builtin",
@@ -121,3 +124,5 @@ export default [
 		},
 	},
 ];
+
+export default eslintConfig;

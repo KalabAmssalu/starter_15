@@ -8,6 +8,7 @@ import { Toaster } from "sonner";
 import { routing } from "@/i18n/routing";
 import StoreProvider from "@/providers/Store-provider";
 import { AnalyticsProvider } from "@/providers/analytics-provider";
+import { EnvCheckerProvider } from "@/providers/env-checker-provider";
 import { NetworkProvider } from "@/providers/network-provider";
 import QueryProviders from "@/providers/query-provider";
 import { SettingsProvider } from "@/providers/settings-provider";
@@ -48,20 +49,22 @@ export default async function LocaleLayout({
 				className={`${geistSans.variable} ${poppins.variable} font-sans antialiased`}
 				suppressHydrationWarning
 			>
-				<NetworkProvider>
-					<QueryProviders>
-						<StoreProvider>
-							<SettingsProvider>
-								<AnalyticsProvider>
-									<NextIntlClientProvider messages={messages}>
-										{children}
-										<Toaster position="bottom-right" />
-									</NextIntlClientProvider>
-								</AnalyticsProvider>
-							</SettingsProvider>
-						</StoreProvider>
-					</QueryProviders>
-				</NetworkProvider>
+				<EnvCheckerProvider>
+					<NetworkProvider>
+						<QueryProviders>
+							<StoreProvider>
+								<SettingsProvider>
+									<AnalyticsProvider>
+										<NextIntlClientProvider messages={messages}>
+											{children}
+											<Toaster position="bottom-right" />
+										</NextIntlClientProvider>
+									</AnalyticsProvider>
+								</SettingsProvider>
+							</StoreProvider>
+						</QueryProviders>
+					</NetworkProvider>
+				</EnvCheckerProvider>
 			</body>
 		</html>
 	);

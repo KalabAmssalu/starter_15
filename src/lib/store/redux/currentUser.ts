@@ -17,6 +17,7 @@ const initialState = {
 			last_login: "",
 			is_active: false,
 			role: "",
+			avatar_url: "",
 		},
 	},
 };

@@ -6,7 +6,7 @@
 		"dashboard": "dashboard"
 	},
 	"metadata": {
-		"description": "Build More Efficient, Engaging, and Profitable Online Stores: Relivator Enhances your eCommerce with the Power of shadcn/ui, Next.js 15, React 19, and more",
+		"description": "Build More Efficient, Engaging, and Profitable Online Stores: Toorax Enhances your eCommerce with the Power of shadcn/ui, Next.js 15, React 19, and more",
 		"title": {
 			"home": "Home"
 		}
@@ -23,8 +23,8 @@
 		"amharic": "Amharic"
 	},
 	"HomePage": {
-		"title": "Welcome to Relivator",
-		"description": "Build More Efficient, Engaging, and Profitable Online Stores: Relivator Enhances your eCommerce with the Power of shadcn/ui, Next.js 15, React 19, and more",
+		"title": "Welcome to Toorax",
+		"description": "Build More Efficient, Engaging, and Profitable Online Stores: Toorax Enhances your eCommerce with the Power of shadcn/ui, Next.js 15, React 19, and more",
 		"getStarted": "Get Started",
 		"about": "About",
 		"contact": "Contact"
