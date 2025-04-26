@@ -3,6 +3,8 @@ import { persistReducer, persistStore } from "redux-persist";
 import createWebStorage from "redux-persist/lib/storage/createWebStorage";
 
 import currentuserReducer from "./redux/currentUser";
+import loadersReducer from "./redux/loadersSlice";
+import settingsReducer from "./redux/settingsSlice";
 
 // Create noop storage for server-side rendering (SSR)
 const createNoopStorage = () => {
@@ -28,6 +30,8 @@ const storage =
 // Combine all reducers into a rootReducer
 const rootReducer = combineReducers({
 	currentUser: currentuserReducer,
+	loaders: loadersReducer,
+	settings: settingsReducer,
 });
 
 // Persist configuration

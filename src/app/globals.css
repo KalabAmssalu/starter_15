@@ -140,3 +140,15 @@
 		@apply bg-background text-foreground;
 	}
 }
+
+:root {
+	--font-primary: var(--font-geist);
+}
+
+.font-poppins {
+	--font-primary: var(--font-poppins);
+}
+
+body {
+	font-family: var(--font-primary);
+}
