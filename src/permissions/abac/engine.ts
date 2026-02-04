@@ -57,7 +57,7 @@ class LRUCache<K, V> {
 type CompiledPath = {
 	scope: string;
 	keys: string[];
-	resolver: (context: AttributeContext) => any;
+	resolver: (context: AttributeContext) => unknown;
 };
 
 // Performance metrics (optional, for monitoring)
@@ -162,9 +162,7 @@ export class PolicyEngine {
 	}
 
 	// Batch evaluation for multiple contexts (OPA-style)
-	static evaluateBatch(
-		contexts: AttributeContext[]
-	): EvaluationResult[] {
+	static evaluateBatch(contexts: AttributeContext[]): EvaluationResult[] {
 		const startTime = this.enableMetrics ? performance.now() : 0;
 		const results: EvaluationResult[] = [];
 
@@ -258,12 +256,7 @@ export class PolicyEngine {
 			}
 
 			const finalDecision = decision === "allow";
-			this.auditLogLazy(
-				context,
-				decision,
-				allowedBy,
-				matchedPolicies
-			);
+			this.auditLogLazy(context, decision, allowedBy, matchedPolicies);
 
 			return this.createResult(
 				finalDecision,
@@ -444,7 +437,7 @@ export class PolicyEngine {
 	private static evaluateConditionFast(
 		attributePath: string,
 		operator: string,
-		expectedValue: any,
+		expectedValue: unknown,
 		context: AttributeContext
 	): boolean {
 		// Use compiled path resolver
@@ -459,10 +452,15 @@ export class PolicyEngine {
 	private static evaluateCondition(
 		attributePath: string,
 		operator: string,
-		expectedValue: any,
+		expectedValue: unknown,
 		context: AttributeContext
 	): boolean {
-		return this.evaluateConditionFast(attributePath, operator, expectedValue, context);
+		return this.evaluateConditionFast(
+			attributePath,
+			operator,
+			expectedValue,
+			context
+		);
 	}
 
 	// Performance: Compile and cache attribute path resolvers
@@ -489,32 +487,32 @@ export class PolicyEngine {
 	private static createPathResolver(
 		scope: string,
 		keys: string[]
-	): (context: AttributeContext) => any {
+	): (context: AttributeContext) => unknown {
 		// Pre-compile resolver function for maximum performance
 		switch (scope) {
 			case "user":
 				return (ctx) => {
-					let obj: any = ctx.user;
+					let obj: unknown = ctx.user;
 					for (const key of keys) {
-						obj = obj?.[key];
+						obj = (obj as Record<string, unknown>)?.[key];
 						if (obj === undefined) return undefined;
 					}
 					return obj;
 				};
 			case "resource":
 				return (ctx) => {
-					let obj: any = ctx.resource;
+					let obj: unknown = ctx.resource;
 					for (const key of keys) {
-						obj = obj?.[key];
+						obj = (obj as Record<string, unknown>)?.[key];
 						if (obj === undefined) return undefined;
 					}
 					return obj;
 				};
 			case "environment":
 				return (ctx) => {
-					let obj: any = ctx.environment;
+					let obj: unknown = ctx.environment;
 					for (const key of keys) {
-						obj = obj?.[key];
+						obj = (obj as Record<string, unknown>)?.[key];
 						if (obj === undefined) return undefined;
 					}
 					return obj;
@@ -523,12 +521,12 @@ export class PolicyEngine {
 				return (ctx) => {
 					if (!ctx.patient) {
 						throw new PolicyEvaluationError(
-							`Patient scope not available in context. Ensure patient data is included in AttributeContext.`
+							"Patient scope not available in context. Ensure patient data is included in AttributeContext."
 						);
 					}
-					let obj: any = ctx.patient;
+					let obj: unknown = ctx.patient;
 					for (const key of keys) {
-						obj = obj?.[key];
+						obj = (obj as Record<string, unknown>)?.[key];
 						if (obj === undefined) return undefined;
 					}
 					return obj;
@@ -537,12 +535,12 @@ export class PolicyEngine {
 				return (ctx) => {
 					if (!ctx.encounter) {
 						throw new PolicyEvaluationError(
-							`Encounter scope not available in context. Ensure encounter data is included in AttributeContext.`
+							"Encounter scope not available in context. Ensure encounter data is included in AttributeContext."
 						);
 					}
-					let obj: any = ctx.encounter;
+					let obj: unknown = ctx.encounter;
 					for (const key of keys) {
-						obj = obj?.[key];
+						obj = (obj as Record<string, unknown>)?.[key];
 						if (obj === undefined) return undefined;
 					}
 					return obj;
@@ -551,12 +549,12 @@ export class PolicyEngine {
 				return (ctx) => {
 					if (!ctx.organization) {
 						throw new PolicyEvaluationError(
-							`Organization scope not available in context. Ensure organization data is included in AttributeContext.`
+							"Organization scope not available in context. Ensure organization data is included in AttributeContext."
 						);
 					}
-					let obj: any = ctx.organization;
+					let obj: unknown = ctx.organization;
 					for (const key of keys) {
-						obj = obj?.[key];
+						obj = (obj as Record<string, unknown>)?.[key];
 						if (obj === undefined) return undefined;
 					}
 					return obj;
@@ -565,12 +563,12 @@ export class PolicyEngine {
 				return (ctx) => {
 					if (!ctx.consent) {
 						throw new PolicyEvaluationError(
-							`Consent scope not available in context. Ensure consent data is included in AttributeContext.`
+							"Consent scope not available in context. Ensure consent data is included in AttributeContext."
 						);
 					}
-					let obj: any = ctx.consent;
+					let obj: unknown = ctx.consent;
 					for (const key of keys) {
-						obj = obj?.[key];
+						obj = (obj as Record<string, unknown>)?.[key];
 						if (obj === undefined) return undefined;
 					}
 					return obj;
@@ -583,13 +581,20 @@ export class PolicyEngine {
 	}
 
 	// Legacy method for backwards compatibility
-	private static getAttributeValue(path: string, context: AttributeContext): any {
+	private static getAttributeValue(
+		path: string,
+		context: AttributeContext
+	): unknown {
 		const compiled = this.getCompiledPath(path);
 		return compiled.resolver(context);
 	}
 
 	// Optimized: Fast operator evaluation with early returns
-	private static applyOperatorFast(op: string, a: any, b: any): boolean {
+	private static applyOperatorFast(
+		op: string,
+		a: unknown,
+		b: unknown
+	): boolean {
 		const opLower = op.toLowerCase();
 
 		// Fast path for common operators (avoid switch overhead)
@@ -604,15 +609,15 @@ export class PolicyEngine {
 			case "notin":
 				return Array.isArray(b) && !b.includes(a);
 			case "greaterthan":
-				return a > b;
+				return (a as any) > (b as any);
 			case "lessthan":
-				return a < b;
+				return (a as any) < (b as any);
 			case "contains":
-				return typeof a === "string" && a.includes(b);
+				return typeof a === "string" && a.includes(b as string);
 			case "startswith":
-				return typeof a === "string" && a.startsWith(b);
+				return typeof a === "string" && a.startsWith(b as string);
 			case "endswith":
-				return typeof a === "string" && a.endsWith(b);
+				return typeof a === "string" && a.endsWith(b as string);
 			// EHR-critical operators
 			case "overlaps":
 				if (!Array.isArray(a) || !Array.isArray(b)) return false;
@@ -620,19 +625,25 @@ export class PolicyEngine {
 			case "within":
 				if (!b || typeof b !== "object" || !("start" in b) || !("end" in b)) {
 					throw new PolicyEvaluationError(
-						'Operator "within" requires object with start and end properties: { start: value, end: value }'
+						"Operator &apos;within&apos; requires object with start and end properties: { start: value, end: value }"
 					);
 				}
-				return a >= b.start && a <= b.end;
+				return (
+					(a as number) >= (b as { start: number }).start &&
+					(a as number) <= (b as { end: number }).end
+				);
 			case "between":
 				if (Array.isArray(b) && b.length === 2) {
-					return a >= b[0] && a <= b[1];
+					return (a as any) >= b[0] && (a as any) <= b[1];
 				}
-				if (typeof b === "object" && "start" in b && "end" in b) {
-					return a >= b.start && a <= b.end;
+				if (typeof b === "object" && b !== null && "start" in b && "end" in b) {
+					return (
+						(a as number) >= (b as { start: number }).start &&
+						(a as number) <= (b as { end: number }).end
+					);
 				}
 				throw new PolicyEvaluationError(
-					'Operator "between" requires array [min, max] or object { start, end }'
+					"Operator &apos;between&apos; requires array [min, max] or object { start, end }"
 				);
 			default:
 				throw new PolicyEvaluationError(`Unsupported operator: ${op}`);
@@ -640,7 +651,7 @@ export class PolicyEngine {
 	}
 
 	// Legacy method
-	private static applyOperator(op: string, a: any, b: any): boolean {
+	private static applyOperator(op: string, a: unknown, b: unknown): boolean {
 		return this.applyOperatorFast(op, a, b);
 	}
 
@@ -661,7 +672,7 @@ export class PolicyEngine {
 	// Generate memo key for condition memoization
 	private static getConditionMemoKey(
 		condition: Condition,
-		context: AttributeContext
+		_context: AttributeContext
 	): string {
 		// Simplified key for memoization (not full context)
 		if (condition.type === "attribute") {
@@ -682,7 +693,11 @@ export class PolicyEngine {
 	private static createResult(
 		allowed: boolean,
 		decision: "allow" | "deny" | "none",
-		matchedPolicies: Array<{ id: string; effect: "allow" | "deny"; description?: string }>,
+		matchedPolicies: Array<{
+			id: string;
+			effect: "allow" | "deny";
+			description?: string;
+		}>,
 		allowedBy?: string,
 		deniedBy?: string,
 		startTime?: number
@@ -766,7 +781,11 @@ export class PolicyEngine {
 		context: AttributeContext,
 		decision: "allow" | "deny" | "none",
 		policyId?: string,
-		matchedPolicies: Array<{ id: string; effect: "allow" | "deny"; description?: string }> = [],
+		matchedPolicies: Array<{
+			id: string;
+			effect: "allow" | "deny";
+			description?: string;
+		}> = [],
 		error?: unknown
 	): void {
 		// Defer JSON.stringify and Date operations (only do if needed)

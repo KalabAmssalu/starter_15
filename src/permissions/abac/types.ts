@@ -34,6 +34,7 @@ export type AttributeContext = {
 	};
 	resource: {
 		type: string;
+		id?: string;
 		attributes: Record<string, any>;
 		[key: string]: any; // Index signature
 	};
@@ -43,7 +44,41 @@ export type AttributeContext = {
 		location?: string;
 		[key: string]: any; // Index signature
 	};
+	// Optional healthcare-specific contexts
+	patient?: {
+		id?: string;
+		attributes?: Record<string, any>;
+		[key: string]: any;
+	};
+	encounter?: {
+		id?: string;
+		attributes?: Record<string, any>;
+		[key: string]: any;
+	};
+	organization?: {
+		id?: string;
+		attributes?: Record<string, any>;
+		[key: string]: any;
+	};
+	consent?: {
+		id?: string;
+		attributes?: Record<string, any>;
+		[key: string]: any;
+	};
 };
+
+export type EvaluationResult = {
+	allowed: boolean;
+	decision: "allow" | "deny" | "none";
+	matchedPolicies: Array<{
+		id: string;
+		effect: "allow" | "deny";
+		description?: string;
+	}>;
+	allowedBy?: string;
+	deniedBy?: string;
+};
+
 export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
 	z.discriminatedUnion("type", [
 		z.object({
