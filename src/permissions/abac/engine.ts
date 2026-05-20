@@ -2,7 +2,6 @@ import { z } from "zod";
 
 import { logger } from "@/lib/logger";
 
-import policies from "./policies/document-access.json";
 import {
 	type AttributeContext,
 	type Condition,
@@ -102,24 +101,12 @@ export class PolicyEngine {
 	static initialize(debug = false, enableMetrics = false) {
 		this.debugMode = debug;
 		this.enableMetrics = enableMetrics;
-		this.validatePolicies();
 		this.buildIndexes(parsedPolicies);
 		if (this.debugMode) {
 			logger.info("PolicyEngine initialized with optimized indexes");
 		}
 	}
 
-	private static validatePolicies() {
-		const result = z.array(policySchema).safeParse(policies);
-		if (!result.success) {
-			throw new PolicyValidationError(
-				"Invalid policy configuration",
-				result.error
-			);
-		}
-	}
-
-	// Optimized: Build multiple indexes in single pass
 	private static buildIndexes(policies: Policy[]) {
 		// Reset indexes
 		this.roleIndex.clear();

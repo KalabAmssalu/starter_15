@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import policies from "./policies/document-access.json";
+import documentAccessPolicy from "./policies/document-access.json";
 
 // 1. Enhanced Type Definitions
 export type Condition =
@@ -115,4 +115,16 @@ export const policySchema = z.object({
 	conditions: conditionSchema,
 });
 
-export const parsedPolicies = z.array(policySchema).parse(policies);
+function parsePolicyFile(raw: unknown): Policy[] {
+	if (Array.isArray(raw)) {
+		return z.array(policySchema).parse(raw);
+	}
+
+	if (raw && typeof raw === "object" && "policies" in raw) {
+		return z.array(policySchema).parse((raw as { policies: unknown }).policies);
+	}
+
+	return z.array(policySchema).parse([raw]);
+}
+
+export const parsedPolicies = parsePolicyFile(documentAccessPolicy);

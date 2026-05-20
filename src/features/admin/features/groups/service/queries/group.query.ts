@@ -16,6 +16,7 @@ export function useGroupsList() {
 		queryKey: groupQueryKeys.list(),
 		queryFn: () => groupApi.list(),
 		staleTime: 60_000,
+		enabled: typeof window !== "undefined",
 	});
 
 	return {
@@ -36,7 +37,7 @@ export function useGroup(groupId: string | undefined) {
 			if (!groupId) return Promise.resolve(null);
 			return groupApi.getById(groupId);
 		},
-		enabled: !!groupId,
+		enabled: typeof window !== "undefined" && !!groupId,
 	});
 
 	return {

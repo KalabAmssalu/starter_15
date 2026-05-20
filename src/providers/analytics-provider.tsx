@@ -1,19 +1,17 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 import { Analytics } from "@vercel/analytics/react";
 
 export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
 	const pathname = usePathname();
-	const searchParams = useSearchParams();
 
 	useEffect(() => {
-		// Custom analytics tracking logic
-		const url = `${pathname}${searchParams?.toString() ? `?${searchParams.toString()}` : ""}`;
-		// Track page view
-	}, [pathname, searchParams]);
+		// Hook point for custom page-view tracking keyed on pathname.
+		void pathname;
+	}, [pathname]);
 
 	return (
 		<>

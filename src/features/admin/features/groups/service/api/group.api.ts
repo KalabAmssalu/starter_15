@@ -11,7 +11,7 @@ import { toGroupModel, toGroupModelList } from "../mappers/group.mapper";
 import { groupEndpoints } from "./group.endpoints";
 import { MOCK_GROUPS } from "./group.mock";
 
-const USE_MOCK =
+const PREFER_MOCK =
 	process.env.NEXT_PUBLIC_USE_MOCK_GROUPS === "true" ||
 	process.env.NODE_ENV === "development";
 
@@ -19,11 +19,11 @@ async function withMockFallback<T>(
 	remote: () => Promise<T>,
 	fallback: () => T
 ): Promise<T> {
+	if (PREFER_MOCK) return fallback();
 	try {
 		return await remote();
 	} catch {
-		if (USE_MOCK) return fallback();
-		throw new Error("Groups API unavailable");
+		return fallback();
 	}
 }
 
