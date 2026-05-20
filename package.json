@@ -9,6 +9,7 @@
 		"start": "next start",
 		"lint": "next lint",
 		"prepare": "husky",
+		"postinstall": "node scripts/verify-deps.mjs",
 		"format": "prettier --write .",
 		"check-types": "tsc --pretty --noEmit",
 		"check-format": "prettier --check .",
