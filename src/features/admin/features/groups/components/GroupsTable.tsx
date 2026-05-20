@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { Button } from "@/components/ui/button";
 import {
 	Table,
@@ -10,9 +12,11 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { Link } from "@/i18n/navigation";
+import { usePermissions } from "@/providers/permission-provider";
 
 import type { GroupModel } from "../types/group.types";
 import { GroupSyncBadge } from "./GroupSyncBadge";
+import { GroupsEmptyState } from "./GroupsEmptyState";
 
 type GroupsTableProps = {
 	groups: GroupModel[];
@@ -25,23 +29,23 @@ export function GroupsTable({
 	onDelete,
 	isDeleting,
 }: GroupsTableProps) {
+	const t = useTranslations("Groups");
+	const { hasComponentAccess } = usePermissions();
+	const canDelete = hasComponentAccess("groups-delete", "delete");
+
 	if (groups.length === 0) {
-		return (
-			<p className="py-8 text-center text-sm text-muted-foreground">
-				No groups match your filters.
-			</p>
-		);
+		return <GroupsEmptyState variant="filter" />;
 	}
 
 	return (
 		<Table>
 			<TableHeader>
 				<TableRow>
-					<TableHead>Name</TableHead>
-					<TableHead>Mode</TableHead>
-					<TableHead>Members</TableHead>
-					<TableHead>Sync</TableHead>
-					<TableHead className="text-right">Actions</TableHead>
+					<TableHead>{t("table.name")}</TableHead>
+					<TableHead>{t("table.mode")}</TableHead>
+					<TableHead>{t("table.members")}</TableHead>
+					<TableHead>{t("table.sync")}</TableHead>
+					<TableHead className="text-right">{t("table.actions")}</TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody>
@@ -60,18 +64,22 @@ export function GroupsTable({
 						<TableCell>
 							<GroupSyncBadge status={group.syncStatus} />
 						</TableCell>
-						<TableCell className="text-right space-x-2">
+						<TableCell className="space-x-2 text-right">
 							<Button variant="outline" size="sm" asChild>
-								<Link href={`/admin/groups/${group.id}`}>View</Link>
+								<Link href={`/admin/groups/${group.id}`}>
+									{t("table.view")}
+								</Link>
 							</Button>
-							<Button
-								variant="destructive"
-								size="sm"
-								disabled={isDeleting}
-								onClick={() => onDelete(group.id)}
-							>
-								Delete
-							</Button>
+							{canDelete ? (
+								<Button
+									variant="destructive"
+									size="sm"
+									disabled={isDeleting}
+									onClick={() => onDelete(group.id)}
+								>
+									{t("table.delete")}
+								</Button>
+							) : null}
 						</TableCell>
 					</TableRow>
 				))}

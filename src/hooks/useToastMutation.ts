@@ -1,6 +1,8 @@
 import { type UseMutationResult, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+import { getMutationErrorMessage, isApiError } from "@/lib/api/errors";
+
 export type APIResponseType = {
 	ok: boolean;
 	message: string;
@@ -41,27 +43,17 @@ export default function useToastMutation<TParams>(
 			toast.success(data.message);
 			options?.onSuccess?.(data, variables); // Call provided onSuccess if exists
 		},
-		onError: (error: any) => {
+		onError: (error: unknown) => {
 			toast.dismiss();
+			toast.error(getMutationErrorMessage(error));
 
-			const errorData = error?.message;
-			console.log("new Error", errorData);
-
-			if (errorData && typeof errorData === "object") {
-				Object.entries(errorData).forEach(([field, messages]) => {
-					if (Array.isArray(messages)) {
-						messages.forEach((message) => {
-							console.log("message error ", `${field}: ${message}`);
-							toast.error(`${field}: ${message}`);
-						});
-					} else {
-						toast.error(`${field}: ${messages}`);
+			if (isApiError(error) && error.fieldErrors) {
+				for (const [field, value] of Object.entries(error.fieldErrors)) {
+					const messages = Array.isArray(value) ? value : [String(value)];
+					for (const msg of messages) {
+						toast.error(`${field}: ${msg}`);
 					}
-				});
-			} else {
-				// Default error message fallback
-				const errorMessage = error?.message || "An unexpected error occurred.";
-				toast.error(errorMessage);
+				}
 			}
 
 			options?.onError?.(error);

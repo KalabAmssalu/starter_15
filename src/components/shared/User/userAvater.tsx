@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 
 import { LogOut, User } from "lucide-react";
 
@@ -30,6 +30,7 @@ const UserAvatar = ({ className: _className }: UserAvatarProps) => {
 
 	const handleSignOut = async () => {
 		await authClient.signOut();
+		router.push("/auth/login");
 		router.refresh();
 	};
 

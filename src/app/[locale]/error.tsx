@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
+import { captureException } from "@/lib/error-reporting";
 
 export default function LocaleError({
 	error,
@@ -12,10 +13,7 @@ export default function LocaleError({
 	reset: () => void;
 }) {
 	useEffect(() => {
-		// Log for debugging; replace with error reporting service in production
-		if (process.env.NODE_ENV === "development") {
-			console.error(error);
-		}
+		captureException(error, { boundary: "locale" });
 	}, [error]);
 
 	return (

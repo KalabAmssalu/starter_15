@@ -1,8 +1,16 @@
 import { getApiBaseUrl } from "@/lib/auth/api-url";
 
+import { ApiError, parseApiErrorResponse } from "./errors";
+
 type RequestOptions = RequestInit & {
 	params?: Record<string, string>;
 };
+
+let onUnauthorized: (() => void) | null = null;
+
+export function setApiUnauthorizedHandler(handler: (() => void) | null) {
+	onUnauthorized = handler;
+}
 
 function buildUrl(path: string, params?: Record<string, string>) {
 	const base = getApiBaseUrl();
@@ -30,8 +38,25 @@ export async function apiClient<T>(
 	});
 
 	if (!response.ok) {
-		throw new Error(`API error: ${response.status} ${response.statusText}`);
+		const error = await parseApiErrorResponse(response);
+		if (error.status === 401 && onUnauthorized) {
+			onUnauthorized();
+		}
+		throw error;
 	}
 
-	return response.json() as Promise<T>;
+	if (response.status === 204) {
+		return undefined as T;
+	}
+
+	const text = await response.text();
+	if (!text) {
+		return undefined as T;
+	}
+
+	try {
+		return JSON.parse(text) as T;
+	} catch {
+		throw new ApiError("Invalid JSON response from API", response.status);
+	}
 }

@@ -1,8 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getMutationErrorMessage } from "@/lib/api/errors";
 import { useRouter } from "@/i18n/navigation";
 
 import { GroupForm } from "../components/GroupForm";
@@ -11,6 +13,7 @@ import { useCreateGroupMutation } from "../service/mutations/group.mutation";
 import type { GroupBusinessValues } from "../validation/group-business.schema";
 
 export function GroupCreatePage() {
+	const t = useTranslations("Groups.createPage");
 	const router = useRouter();
 	const createMutation = useCreateGroupMutation();
 
@@ -18,10 +21,10 @@ export function GroupCreatePage() {
 		try {
 			const command = formValuesToCreateCommand(values);
 			const created = await createMutation.mutateAsync(command);
-			toast.success("Group created");
+			toast.success(t("success"));
 			router.push(`/admin/groups/${created.id}`);
-		} catch {
-			toast.error("Failed to create group");
+		} catch (error) {
+			toast.error(getMutationErrorMessage(error));
 		}
 	}
 
@@ -29,13 +32,13 @@ export function GroupCreatePage() {
 		<div className="container max-w-2xl py-8">
 			<Card>
 				<CardHeader>
-					<CardTitle>Create group</CardTitle>
+					<CardTitle>{t("title")}</CardTitle>
 				</CardHeader>
 				<CardContent>
 					<GroupForm
 						onSubmit={handleSubmit}
 						isSubmitting={createMutation.isPending}
-						submitLabel="Create group"
+						submitLabel={t("submit")}
 					/>
 				</CardContent>
 			</Card>

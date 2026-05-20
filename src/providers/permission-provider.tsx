@@ -11,7 +11,10 @@ interface PermissionContextType {
 		action: string,
 		resource?: Record<string, unknown>
 	) => boolean;
-	hasComponentAccess: (componentName: string) => boolean;
+	hasComponentAccess: (
+		componentName: string,
+		action?: "view" | "delete"
+	) => boolean;
 	hasApiAccess: (endpoint: string, method: string) => boolean;
 }
 
@@ -27,9 +30,12 @@ export function PermissionProvider({
 	const { checkAccess } = useABAC();
 	const { data: session } = authClient.useSession();
 
-	const hasComponentAccess = (componentName: string) => {
+	const hasComponentAccess = (
+		componentName: string,
+		action: "view" | "delete" = "view"
+	) => {
 		if (!session?.user) return false;
-		return checkAccess("component", "view", { name: componentName });
+		return checkAccess("component", action, { name: componentName });
 	};
 
 	const hasApiAccess = (endpoint: string, method: string) => {
@@ -49,7 +55,7 @@ export function PermissionProvider({
 export const usePermissions = () => {
 	const context = useContext(PermissionContext);
 	if (!context) {
-		throw new Error("usePermissions must be used within a PermissionProvider");
+		throw new Error("usePermissions must be used within PermissionProvider");
 	}
 	return context;
 };

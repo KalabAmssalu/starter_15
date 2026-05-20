@@ -34,5 +34,58 @@
 		"signUpDescription": "ለመጀመር ዝርዝሮችዎን ያስገቡ",
 		"forgotTitle": "የይለፍ ቃል ዳግም አስጀምር",
 		"forgotDescription": "የይለፍ ቃል ለመቀየር መመሪያዎችን እንልክልዎታለን"
+	},
+	"Admin": {
+		"title": "አስተዳደር",
+		"navigation": "ዳሪግ",
+		"offline": "ከመስመር ውጭ ነዎት። ግንኙነት ሲመለስ ለውጦች ይቀጥላሉ።",
+		"nav": {
+			"groups": "ቡድኖች",
+			"users": "ተጠቃሚዎች",
+			"roles": "ሚናዎች",
+			"settings": "ቅንብሮች"
+		},
+		"placeholders": {
+			"usersTitle": "ተጠቃሚዎች",
+			"usersDescription": "የተጠቃሚ አስተዳደር API ሲገናኝ ይገኛል።",
+			"rolesTitle": "ሚናዎች",
+			"rolesDescription": "የሚና አስተዳደር API ሲገናኝ ይገኛል።",
+			"settingsTitle": "ቅንብሮች",
+			"settingsDescription": "የመተግበሪያ ቅንብሮች በሚቀጥለው ስሪት ይገኛሉ።"
+		}
+	},
+	"Groups": {
+		"title": "ቡድኖች",
+		"subtitle": "የማንነት ቡድኖች",
+		"refreshing": "(በማደስ ላይ…)",
+		"create": "ቡድን ፍጠር",
+		"searchPlaceholder": "ቡድኖችን ፈልግ…",
+		"membershipMode": "የአባልነት ሁኔታ",
+		"allModes": "ሁሉም ሁኔታዎች",
+		"enumerated": "የተመዘገበ",
+		"definitional": "የገለጻ",
+		"empty": "ምንም ቡድን ከማጣሪያዎ ጋር አይዛመድም።",
+		"emptyList": "እስካሁን ቡድን የለም። የመጀመሪያ ቡድንዎን ይፍጠሩ።",
+		"deleteConfirm": "ይህን ቡድን ሰርዝ?",
+		"stats": {
+			"total": "ጠቅላላ ቡድኖች",
+			"byMode": "በሁኔታ",
+			"byModeValue": "{enumerated} የተመዘገበ · {definitional} የገለጻ",
+			"pendingSync": "በመጠባበቅ ላይ ማመሳሰል"
+		},
+		"table": {
+			"name": "ስም",
+			"mode": "ሁኔታ",
+			"members": "አባላት",
+			"sync": "ማመሳሰል",
+			"actions": "ድርጊቶች",
+			"view": "ይመልከቱ",
+			"delete": "ሰርዝ"
+		},
+		"createPage": {
+			"title": "ቡድን ፍጠር",
+			"submit": "ቡድን ፍጠር",
+			"success": "ቡድን ተፈጥሯል"
+		}
 	}
 }

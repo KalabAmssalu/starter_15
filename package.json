@@ -21,7 +21,9 @@
 		"check-types": "tsc --pretty --noEmit",
 		"check-format": "node node_modules/prettier/bin/prettier.cjs --check .",
 		"test": "jest",
-		"test-all": "pnpm run check-types && pnpm run check-format && pnpm run lint && pnpm run test && pnpm run build"
+		"test:e2e": "playwright test",
+		"test-all": "pnpm run check-types && pnpm run check-format && pnpm run lint && pnpm run test && pnpm run build",
+		"analyze": "ANALYZE=true pnpm build"
 	},
 	"dependencies": {
 		"@hookform/resolvers": "^5.0.1",
@@ -86,6 +88,8 @@
 		"zustand": "^5.0.3"
 	},
 	"devDependencies": {
+		"@next/bundle-analyzer": "15.3.6",
+		"@playwright/test": "^1.51.0",
 		"@commitlint/cli": "^19.8.0",
 		"@commitlint/config-conventional": "^19.8.0",
 		"@eslint/eslintrc": "^3",
@@ -116,7 +120,8 @@
 		"tailwindcss": "^4",
 		"ts-jest": "^29.4.10",
 		"ts-node": "^10.9.2",
-		"typescript": "^5"
+		"typescript": "^5",
+		"wait-on": "^8.0.3"
 	},
 	"lint-staged": {
 		"*.{js,jsx,ts,tsx,json,css,scss,md}": [

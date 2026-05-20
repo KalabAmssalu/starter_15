@@ -12,7 +12,7 @@ export const siteConfig = {
 		url: "https://github.com/kalabAmssalu",
 	},
 	url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
-	ogImage: "/og.jpg",
+	ogImage: "/og.svg",
 	links: {
 		github: "https://github.com/kalabAmssalu",
 		docs: "/admin/groups",
@@ -22,7 +22,28 @@ export const siteConfig = {
 		{ title: "Home", href: "/" },
 		{ title: "Groups", href: "/admin/groups" },
 	],
-	sidebarNav: [] as SidebarNavItem[],
+	sidebarNav: [
+		{
+			title: "Groups",
+			href: "/admin/groups",
+			permission: "groups-list",
+		},
+		{
+			title: "Users",
+			href: "/admin/users",
+			permission: "users-list",
+		},
+		{
+			title: "Roles",
+			href: "/admin/roles",
+			permission: "roles-list",
+		},
+		{
+			title: "Settings",
+			href: "/admin/settings",
+			permission: "settings-view",
+		},
+	] as SidebarNavItem[],
 	settings: {
 		themeToggle: true,
 		languageSelector: true,
@@ -61,13 +82,9 @@ export const siteConfig = {
 		googleAnalytics: process.env.NEXT_PUBLIC_GA_ID,
 		microsoftClarity: process.env.NEXT_PUBLIC_CLARITY_ID,
 	},
+	/** Enforced on NestJS API — not in this Next.js frontend */
 	security: {
-		csrfEnabled: true,
-		rateLimit: {
-			enabled: true,
-			maxRequests: 100,
-			windowMs: 60000,
-		},
+		backendEnforced: true,
 	},
 	seo: {
 		titleTemplate: "%s | Next.js Starter",

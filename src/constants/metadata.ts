@@ -110,9 +110,9 @@ export const appInfo = {
 		framework: "Next.js",
 		language: "TypeScript",
 		styling: "Tailwind CSS",
-		components: "Shadcn UI",
-		stateManagement: "Redux Toolkit",
-		api: "REST/GraphQL Ready",
+		components: "shadcn/ui",
+		stateManagement: "Zustand",
+		api: "TanStack Query + fetch",
 		testing: "Jest & React Testing Library",
 	},
 };

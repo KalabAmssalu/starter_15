@@ -1,6 +1,10 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+
+import { getMutationErrorMessage } from "@/lib/api/errors";
+import { toastMutationError } from "@/lib/api/mutation-toast";
 
 import type {
 	CreateGroupCommand,
@@ -21,6 +25,9 @@ export function useCreateGroupMutation() {
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: groupQueryKeys.all });
 		},
+		onError: (error) => {
+			toastMutationError(error, "Failed to create group");
+		},
 	});
 }
 
@@ -35,6 +42,9 @@ export function useUpdateGroupMutation() {
 				queryKey: groupQueryKeys.detail(variables.id),
 			});
 		},
+		onError: (error) => {
+			toastMutationError(error, "Failed to update group");
+		},
 	});
 }
 
@@ -45,6 +55,10 @@ export function useDeleteGroupMutation() {
 		mutationFn: (id: string) => deleteGroupCommand(id),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: groupQueryKeys.all });
+			toast.success("Group deleted");
+		},
+		onError: (error) => {
+			toast.error(getMutationErrorMessage(error));
 		},
 	});
 }

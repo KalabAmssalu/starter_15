@@ -36,5 +36,58 @@
 		"signUpDescription": "Enter your details to get started",
 		"forgotTitle": "Reset password",
 		"forgotDescription": "Enter your email and we'll send reset instructions"
+	},
+	"Admin": {
+		"title": "Admin",
+		"navigation": "Navigation",
+		"offline": "You are offline. Changes will resume when connection is restored.",
+		"nav": {
+			"groups": "Groups",
+			"users": "Users",
+			"roles": "Roles",
+			"settings": "Settings"
+		},
+		"placeholders": {
+			"usersTitle": "Users",
+			"usersDescription": "User management will be available when the API is connected.",
+			"rolesTitle": "Roles",
+			"rolesDescription": "Role management will be available when the API is connected.",
+			"settingsTitle": "Settings",
+			"settingsDescription": "Application settings will be available in a future release."
+		}
+	},
+	"Groups": {
+		"title": "Groups",
+		"subtitle": "Identity groups",
+		"refreshing": "(refreshing…)",
+		"create": "Create group",
+		"searchPlaceholder": "Search groups…",
+		"membershipMode": "Membership mode",
+		"allModes": "All modes",
+		"enumerated": "Enumerated",
+		"definitional": "Definitional",
+		"empty": "No groups match your filters.",
+		"emptyList": "No groups yet. Create your first group to get started.",
+		"deleteConfirm": "Delete this group?",
+		"stats": {
+			"total": "Total groups",
+			"byMode": "By mode",
+			"byModeValue": "{enumerated} enumerated · {definitional} definitional",
+			"pendingSync": "Pending sync"
+		},
+		"table": {
+			"name": "Name",
+			"mode": "Mode",
+			"members": "Members",
+			"sync": "Sync",
+			"actions": "Actions",
+			"view": "View",
+			"delete": "Delete"
+		},
+		"createPage": {
+			"title": "Create group",
+			"submit": "Create group",
+			"success": "Group created"
+		}
 	}
 }

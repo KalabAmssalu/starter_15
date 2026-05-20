@@ -16,6 +16,24 @@ export function getHomePath(locale: string = defaultLocale) {
 	return `/${locale}`;
 }
 
+export function getLocaleFromPathname(pathname: string): string | null {
+	const match = pathname.match(new RegExp(`^/(${locales.join("|")})(/|$)`));
+	return match?.[1] ?? null;
+}
+
+export function stripLocalePrefix(pathname: string): string {
+	const localePattern = new RegExp(`^/(${locales.join("|")})(/|$)`);
+	return pathname.replace(localePattern, "/") || "/";
+}
+
+export function isAdminPath(pathname: string): boolean {
+	const withoutLocale = stripLocalePrefix(pathname);
+	return (
+		withoutLocale === "/admin" ||
+		withoutLocale.startsWith("/admin/")
+	);
+}
+
 export function isPublicPath(pathname: string): boolean {
 	const locale = getLocaleFromPathname(pathname);
 	if (locale && (pathname === `/${locale}` || pathname === `/${locale}/`)) {
@@ -26,12 +44,33 @@ export function isPublicPath(pathname: string): boolean {
 	return publicSegments.some((segment) => pathname.includes(segment));
 }
 
-export function stripLocalePrefix(pathname: string): string {
-	const localePattern = new RegExp(`^/(${locales.join("|")})(/|$)`);
-	return pathname.replace(localePattern, "/") || "/";
+export function isProtectedPath(pathname: string): boolean {
+	return isAdminPath(pathname) || !isPublicPath(pathname);
 }
 
-export function getLocaleFromPathname(pathname: string): string | null {
-	const match = pathname.match(new RegExp(`^/(${locales.join("|")})(/|$)`));
-	return match?.[1] ?? null;
+export type AuthRedirectInput = {
+	pathname: string;
+	authenticated: boolean;
+	loginPath: string;
+	homePath: string;
+};
+
+/** Pure auth routing decision for tests and middleware. */
+export function resolveAuthRedirect({
+	pathname,
+	authenticated,
+	loginPath,
+	homePath,
+}: AuthRedirectInput): string | null {
+	if (!authenticated && isProtectedPath(pathname)) {
+		if (pathname !== loginPath) {
+			return loginPath;
+		}
+	}
+
+	if (authenticated && pathname === loginPath) {
+		return homePath;
+	}
+
+	return null;
 }

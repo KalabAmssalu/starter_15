@@ -3,6 +3,11 @@ import { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const isDockerBuild = process.env.DOCKER_BUILD === "1";
+const withBundleAnalyzer =
+	process.env.ANALYZE === "true"
+		? // eslint-disable-next-line @typescript-eslint/no-require-imports
+			require("@next/bundle-analyzer")({ enabled: true })
+		: (config: NextConfig) => config;
 
 const nextConfig: NextConfig = {
 	output: "standalone",
@@ -52,4 +57,4 @@ const nextConfig: NextConfig = {
 };
 
 const withNextIntl = createNextIntlPlugin();
-export default withNextIntl(nextConfig);
+export default withBundleAnalyzer(withNextIntl(nextConfig));

@@ -1,40 +1,41 @@
+"use client";
+
+import { authClient } from "@/lib/auth-client";
+import { resolveAbacUser } from "@/lib/auth/session-user";
+
 import { PolicyEngine } from "../abac/engine";
 
 export const useABAC = () => {
-	// Mock user data (replace with actual user data from your auth system)
-	const user = {
-		id: "123",
-		roles: ["editor"],
-		attributes: {
-			department: "engineering",
-		},
-	};
+	const { data: session } = authClient.useSession();
+	const abacUser = resolveAbacUser(
+		session?.user as Parameters<typeof resolveAbacUser>[0]
+	);
 
 	const checkAccess = (
 		resourceType: string,
 		action: string,
-		resource?: any
+		resource?: Record<string, unknown>
 	) => {
+		if (!abacUser) {
+			return false;
+		}
+
 		const environment = {
-			time: new Date().toLocaleTimeString("en-US"),
-			ip: "192.168.1.1", // Example IP
-			location: "New York", // Example location
+			time: new Date().toLocaleTimeString("en-US", { hour12: false }),
 		};
 
-		// Create the AttributeContext object
 		const context = {
 			action,
-			user,
+			user: abacUser,
 			resource: {
 				type: resourceType,
-				attributes: resource || {}, // Use provided resource attributes or an empty object
+				attributes: resource ?? {},
 			},
 			environment,
 		};
 
-		// Evaluate the policies
 		return PolicyEngine.evaluate(context);
 	};
 
-	return { checkAccess };
+	return { checkAccess, user: abacUser };
 };

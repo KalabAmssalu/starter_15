@@ -45,8 +45,7 @@ Reference implementation of the modular feature standard (`src/features/<domain>
 
 ## Env
 
-- `NEXT_PUBLIC_USE_MOCK_GROUPS=true` — force mock data
-- Dev mode uses mock when API is unreachable
+- `NEXT_PUBLIC_USE_MOCK_GROUPS=true` — use mock data instead of the API (no silent fallback when unset)
 
 ## Tests
 

@@ -1,22 +1,41 @@
-import { stackMiddlewares } from "./middlewares/stackMiddleware";
-import { withAuthentication } from "./middlewares/withAuthentication";
-import { withErrorHandler } from "./middlewares/withErrorHandler";
-import { withIntl } from "./middlewares/withIntl";
-import { withLogging } from "./middlewares/withLogging";
+import { type NextRequest, NextResponse } from "next/server";
 
-const middleware = [
-	withIntl,
-	withAuthentication,
-	withLogging,
-	withErrorHandler,
-];
+import createIntlMiddleware from "next-intl/middleware";
 
-export default stackMiddlewares(middleware);
+import { routing } from "@/i18n/routing";
+import { handleAuth, isLocaleRedirect } from "@/middlewares/auth";
+
+const intlMiddleware = createIntlMiddleware(routing);
+
+export default async function middleware(request: NextRequest) {
+	try {
+		const intlResponse = intlMiddleware(request);
+
+		if (isLocaleRedirect(request, intlResponse)) {
+			return intlResponse;
+		}
+
+		const authResponse = await handleAuth(request);
+		if (authResponse) {
+			return authResponse;
+		}
+
+		return intlResponse;
+	} catch (error) {
+		if (error instanceof Error) {
+			console.error("[middleware]", error.message);
+		}
+		return NextResponse.json(
+			{ error: "Internal middleware error" },
+			{ status: 500 }
+		);
+	}
+}
 
 export const config = {
 	matcher: [
 		"/",
 		"/(am|en)/:path*",
-		"/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|docs/.*).*)",
+		"/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|docs/.*|.*\\..*).*)",
 	],
 };
