@@ -1,50 +1,43 @@
-# Infrastructure
+# Infrastructure — local Docker
 
-Docker, CI/CD, and deployment assets for this project.
+Vercel-style flow: **build on the host**, **run a minimal runtime image**. No `pnpm install` or `next build` inside Docker — image builds in seconds.
+
+## Quick start
+
+```bash
+cp .env.example .env   # configure BETTER_AUTH_*, DATABASE_URL, etc.
+pnpm install
+pnpm docker:up         # build + start
+```
+
+Or step by step:
+
+```bash
+pnpm build:docker      # Next.js standalone output (Turbopack)
+pnpm docker:pack       # Docker image (~10–30s)
+pnpm docker:run        # compose up -d
+curl http://localhost:3000/api/health
+```
 
 ## Layout
 
-| File                        | Purpose                                           |
-| --------------------------- | ------------------------------------------------- |
-| `Dockerfile`                | Production multi-stage build (context: repo root) |
-| `Dockerfile.dev`            | Development image with hot reload                 |
-| `Dockerfile.local`          | Copy pre-built `.next/standalone` from host       |
-| `docker-compose.yml`        | Production stack                                  |
-| `docker-compose.dev.yml`    | Dev stack with volume mounts                      |
-| `Jenkinsfile`               | CI/CD pipeline                                    |
-| `Makefile`                  | Convenience commands                              |
-| `DOCKER_TROUBLESHOOTING.md` | Build debugging notes                             |
+| File                 | Purpose                                                    |
+| -------------------- | ---------------------------------------------------------- |
+| `Dockerfile`         | Runtime-only (copies `.next/standalone`, static, `public`) |
+| `docker-compose.yml` | Single `app` service                                       |
+| `Makefile`           | `make pack`, `make up`, `make down`                        |
 
-## Commands
+## Native modules (better-sqlite3)
 
-From the **repository root**:
+The app build runs on your **host OS**. Linux containers need Linux-native binaries.
 
-```bash
-make dev          # docker compose dev
-make deploy       # build + up production
-make health       # curl /api/health
-```
+- **Local dev on Windows/macOS:** use `DATABASE_URL` with Postgres in Docker, or build inside WSL/Linux before `docker:pack`.
+- **Production:** build on Linux CI, then `docker:pack`.
 
-Or from this folder:
+## Environment
 
-```bash
-make -f infra/Makefile dev
-```
+Compose loads `../.env`. Required at runtime:
 
-## Jenkins
-
-Set the pipeline **Script Path** to `infra/Jenkinsfile` (Multibranch / Pipeline from SCM).
-
-The root `Jenkinsfile` points Jenkins to this file for default discovery.
-
-## Build context
-
-All Dockerfiles use the **repository root** as build context (`context: ..` in compose files). `.dockerignore` lives at the repo root.
-
-## Local fast prod image
-
-```bash
-pnpm build
-docker build -f infra/Dockerfile.local -t nextjs-app:local .
-docker run -p 3000:3000 nextjs-app:local
-```
+- `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`
+- `DATABASE_URL` (Postgres recommended in containers)
+- `NEXT_PUBLIC_APP_URL`

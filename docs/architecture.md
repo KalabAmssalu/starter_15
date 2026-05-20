@@ -54,7 +54,7 @@ This project uses **pnpm**. Run `pnpm install` — do not use yarn or npm lockfi
 
 ## Infrastructure
 
-Docker, Compose, Jenkins, and deployment helpers are under [`infra/`](../infra/README.md). Run `make dev` or `make deploy` from the repo root.
+Local Docker under [`infra/`](../infra/README.md): host `pnpm build:docker` (Turbopack + standalone), then a runtime-only image via `pnpm docker:pack`.
 
 ## Production checklist
 

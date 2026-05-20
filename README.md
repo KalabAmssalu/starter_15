@@ -45,13 +45,15 @@ For production, switch `DATABASE_URL` to Postgres and update the Drizzle dialect
 
 ## Scripts
 
-| Script          | Description                      |
-| --------------- | -------------------------------- |
-| `pnpm dev`      | Dev server (Turbopack)           |
-| `pnpm build`    | Production build                 |
-| `pnpm start`    | Production server                |
-| `pnpm test`     | Jest unit tests                  |
-| `pnpm test-all` | Types, format, lint, test, build |
+| Script              | Description                             |
+| ------------------- | --------------------------------------- |
+| `pnpm dev`          | Dev server (Turbopack)                  |
+| `pnpm build`        | Production build                        |
+| `pnpm build:docker` | Standalone build for Docker (Turbopack) |
+| `pnpm docker:up`    | Build + pack + run container            |
+| `pnpm start`        | Production server                       |
+| `pnpm test`         | Jest unit tests                         |
+| `pnpm test-all`     | Types, format, lint, test, build        |
 
 ## Project structure
 
@@ -67,7 +69,7 @@ src/
 ├── stores/                         # Zustand (settings, loaders)
 └── providers/                      # App provider tree
 
-infra/                              # Docker, Jenkins, Makefile
+infra/                              # Local Docker (runtime-only image)
 docs/                               # Architecture & module standards
 ```
 
@@ -91,16 +93,14 @@ Public (no session):
 
 Protected routes redirect to `/{locale}/auth/login`.
 
-## Docker & CI
+## Docker (local)
 
-Infrastructure lives in [`infra/`](infra/README.md):
+Vercel-style: **build on the host**, **ship a minimal runtime image** (~seconds).
 
 ```bash
-make dev       # Development compose stack
-make deploy    # Production build + up
-make health    # Check /api/health
+pnpm docker:up    # build:docker → docker:pack → compose up
+pnpm docker:down
+pnpm docker:logs
 ```
 
-Jenkins pipeline: set **Script Path** to `infra/Jenkinsfile`.
-
-Production images use `infra/Dockerfile` with the repository root as build context.
+See [`infra/README.md`](infra/README.md).
