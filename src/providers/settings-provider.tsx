@@ -4,32 +4,23 @@ import { useEffect } from "react";
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
-import { useAppSelector } from "@/hooks/storehooks";
+import { useSettingsStore } from "@/stores/settings-store";
 
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
-	const settings = useAppSelector((state) => state.settings);
+	const { fontSize, theme, fontFamily } = useSettingsStore();
 
 	useEffect(() => {
 		const root = document.documentElement;
 
-		// Handle font size
 		root.classList.remove("text-sm", "text-base", "text-lg");
-		root.classList.add(`text-${settings.fontSize}`);
+		root.classList.add(`text-${fontSize}`);
 
 		const baseFontSize =
-			settings.fontSize === "small"
-				? 14
-				: settings.fontSize === "medium"
-					? 16
-					: 18;
+			fontSize === "small" ? 14 : fontSize === "medium" ? 16 : 18;
 
 		root.style.setProperty(
 			"--font-size-multiplier",
-			settings.fontSize === "small"
-				? "0.875"
-				: settings.fontSize === "medium"
-					? "1"
-					: "1.125"
+			fontSize === "small" ? "0.875" : fontSize === "medium" ? "1" : "1.125"
 		);
 
 		root.style.setProperty("--base-font-size", `${baseFontSize}px`);
@@ -39,18 +30,14 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
 		root.style.setProperty("--h4-size", `calc(${baseFontSize * 1.125}px)`);
 		root.style.setProperty("--spacing-unit", `calc(${baseFontSize * 0.25}px)`);
 
-		// Handle font family
-		root.style.setProperty(
-			"--font-primary",
-			`var(--font-${settings.fontFamily})`
-		);
-	}, [settings]);
+		root.style.setProperty("--font-primary", `var(--font-${fontFamily})`);
+	}, [fontSize, fontFamily]);
 
 	return (
 		<NextThemesProvider
 			attribute="class"
-			defaultTheme={settings.theme}
-			enableSystem={settings.theme === "system"}
+			defaultTheme={theme}
+			enableSystem={theme === "system"}
 			disableTransitionOnChange
 		>
 			{children}

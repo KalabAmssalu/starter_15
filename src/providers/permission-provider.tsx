@@ -2,14 +2,14 @@
 
 import { createContext, useContext } from "react";
 
-import { useAppSelector } from "@/hooks/storehooks";
+import { authClient } from "@/lib/auth-client";
 import { useABAC } from "@/permissions/access/useABAC";
 
 interface PermissionContextType {
 	checkAccess: (
 		resourceType: string,
 		action: string,
-		resource?: any
+		resource?: Record<string, unknown>
 	) => boolean;
 	hasComponentAccess: (componentName: string) => boolean;
 	hasApiAccess: (endpoint: string, method: string) => boolean;
@@ -25,13 +25,15 @@ export function PermissionProvider({
 	children: React.ReactNode;
 }) {
 	const { checkAccess } = useABAC();
-	const user = useAppSelector((state) => state.currentUser.currentUser.user);
+	const { data: session } = authClient.useSession();
 
 	const hasComponentAccess = (componentName: string) => {
+		if (!session?.user) return false;
 		return checkAccess("component", "view", { name: componentName });
 	};
 
 	const hasApiAccess = (endpoint: string, method: string) => {
+		if (!session?.user) return false;
 		return checkAccess("api", method.toLowerCase(), { endpoint });
 	};
 

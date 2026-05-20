@@ -26,5 +26,13 @@
 		"getStarted": "አድራሻ አርክሶች ገጽ ይሂዱ",
 		"about": "እንግሊዝኛ ቋንቋን ለውጥ ይሂዱ።",
 		"contact": "እንግሊዝኛ ቋንቋን ለውጥ ይሂዱ።"
+	},
+	"Auth": {
+		"loginTitle": "ግባ",
+		"loginDescription": "መለያዎን ለመጠቀም መረጃዎን ያስገቡ",
+		"signUpTitle": "መለያ ፍጠር",
+		"signUpDescription": "ለመጀመር ዝርዝሮችዎን ያስገቡ",
+		"forgotTitle": "የይለፍ ቃል ዳግም አስጀምር",
+		"forgotDescription": "የይለፍ ቃል ለመቀየር መመሪያዎችን እንልክልዎታለን"
 	}
 }

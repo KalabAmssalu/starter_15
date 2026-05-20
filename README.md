@@ -1,177 +1,97 @@
 # Next.js Starter Template
 
-A production-ready Next.js 15 starter template with TypeScript, internationalization, and Docker support.
+A frontend-first Next.js 15 boilerplate with Better Auth, Zustand, TanStack Query, and pnpm.
 
-## ✨ Features
+## Features
 
-- ⚡️ **Next.js 15** - Latest version with App Router
-- 🎨 **Tailwind CSS 4** - Modern utility-first CSS framework
-- 📝 **TypeScript** - Type safety and better DX
-- 🌍 **Internationalization** - Multi-language support with next-intl
-- 🎭 **Radix UI** - Accessible component primitives
-- 🔄 **Redux Toolkit** - State management
-- 🔍 **React Query** - Server state management
-- 🎯 **ESLint & Prettier** - Code quality and formatting
-- 🐳 **Docker** - Production-ready containerization
-- 🚀 **CI/CD** - Jenkins pipeline with optimized caching
-- 🧪 **Testing** - Jest and Testing Library setup
-- 🎨 **Husky** - Git hooks for code quality
+- **Next.js 15** — App Router, Server Components, Turbopack dev
+- **Better Auth** — Email/password auth with Drizzle + SQLite (Postgres-ready)
+- **Zustand** — Lightweight client state for UI preferences and loaders
+- **TanStack Query** — SSR-safe server/API data caching
+- **next-intl** — Locale routing (`en`, `am`)
+- **shadcn/ui** — Accessible components with Tailwind CSS 4
+- **pnpm** — Fast, disk-efficient package manager
+- **TypeScript** — Strict config with env validation
 
-## 🚀 Getting Started
-
-### Local Development
-
-```bash
-# Install dependencies
-yarn install
-
-# Run development server
-yarn dev
-
-# Build for production
-yarn build
-
-# Start production server
-yarn start
-```
-
-Open [http://localhost:3000](http://localhost:3000) to see your application.
-
-### Docker Development
-
-```bash
-# Start development environment
-make dev
-
-# Or using docker-compose
-docker-compose -f docker-compose.dev.yml up
-```
-
-### Docker Production
-
-```bash
-# Quick start
-make deploy
-
-# Or step by step
-make build    # Build Docker image
-make up       # Start container
-make health   # Check health status
-```
-
-See [DOCKER_QUICKSTART.md](./DOCKER_QUICKSTART.md) for more Docker commands.
-
-## 📦 Available Scripts
-
-- `yarn dev` - Start development server with Turbopack
-- `yarn build` - Build for production
-- `yarn start` - Start production server
-- `yarn lint` - Run ESLint
-- `yarn format` - Format code with Prettier
-- `yarn check-types` - Run TypeScript type checking
-- `yarn check-format` - Check code formatting
-- `yarn test-all` - Run all checks (types, format, lint, build)
-
-## 🐳 Docker Deployment
-
-This project includes a production-ready Docker setup with:
-
-- **Multi-stage builds** for minimal image size (~180MB)
-- **BuildKit caching** for faster builds
-- **Health checks** for monitoring
-- **Non-root user** for security
-- **Resource limits** for stability
-
-### Quick Deploy
-
-```bash
-# Using Make
-make deploy
-
-# Using Docker Compose
-docker-compose up -d
-
-# Check status
-docker-compose ps
-curl http://localhost:3000/api/health
-```
-
-### Documentation
-
-- [📖 Full Deployment Guide](./DEPLOYMENT.md) - Comprehensive deployment documentation
-- [⚡ Quick Start Guide](./DOCKER_QUICKSTART.md) - Common Docker commands
-- [🔧 Jenkinsfile](./Jenkinsfile) - CI/CD pipeline configuration
-
-## 🏗️ Project Structure
-
-```
-├── src/
-│   ├── app/              # Next.js App Router pages
-│   ├── components/       # React components
-│   ├── lib/              # Utility functions
-│   ├── hooks/            # Custom React hooks
-│   ├── types/            # TypeScript types
-│   └── middleware.ts     # Next.js middleware
-├── public/               # Static assets
-├── messages/             # i18n translations
-├── Dockerfile            # Production Docker image
-├── docker-compose.yml    # Docker Compose configuration
-├── Jenkinsfile           # CI/CD pipeline
-└── Makefile              # Convenient commands
-```
-
-## 🔧 Configuration
-
-### Environment Variables
-
-Create a `.env` file:
+## Getting started
 
 ```bash
 cp .env.example .env
+pnpm install
+pnpm db:push
+pnpm dev
 ```
 
-Configure your environment variables:
+Open [http://localhost:3000](http://localhost:3000).
 
-```env
-NODE_ENV=production
-NEXT_PUBLIC_API_URL=http://localhost:3000
-NEXT_PUBLIC_APP_URL=http://localhost
+### Environment variables
+
+| Variable | Description |
+| -------- | ----------- |
+| `BETTER_AUTH_SECRET` | Min 32 chars (required in production) |
+| `BETTER_AUTH_URL` | App URL, e.g. `http://localhost:3000` |
+| `DATABASE_URL` | SQLite: `file:./dev.db` or Postgres URL |
+| `NEXT_PUBLIC_APP_URL` | Public app URL for auth client |
+
+### Database
+
+```bash
+pnpm db:push      # Apply schema to local SQLite
+pnpm db:generate  # Generate migrations
+pnpm db:studio    # Open Drizzle Studio
 ```
 
-## 🚀 CI/CD Pipeline
+For production, switch `DATABASE_URL` to Postgres and update the Drizzle dialect in [`drizzle.config.ts`](drizzle.config.ts).
 
-The project includes a Jenkins pipeline with:
+## Scripts
 
-- ✅ Automated testing (ESLint, TypeScript, Prettier)
-- 🏗️ Optimized Docker builds with BuildKit
-- 🔒 Security scanning with Trivy
-- 📦 Docker registry integration
-- 🚀 Automated deployment
+| Script | Description |
+| ------ | ----------- |
+| `pnpm dev` | Dev server (Turbopack) |
+| `pnpm build` | Production build |
+| `pnpm start` | Production server |
+| `pnpm test` | Jest unit tests |
+| `pnpm test-all` | Types, format, lint, test, build |
 
-See [Jenkinsfile](./Jenkinsfile) for details.
+## Project structure
 
-## 📚 Learn More
+```
+src/
+├── app/[locale]/auth/   # Login, sign-up, forgot-password
+├── app/api/auth/        # Better Auth handler
+├── components/auth/     # Auth form client islands
+├── db/                  # Drizzle schema + client
+├── lib/auth.ts          # Better Auth server config
+├── lib/auth-client.ts   # Client auth hooks
+├── stores/              # Zustand (settings, loaders)
+└── providers/           # Query, settings, analytics
+```
 
-### Next.js Resources
+## State management
 
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Learn Next.js](https://nextjs.org/learn)
-- [Next.js GitHub](https://github.com/vercel/next.js)
+| Concern | Tool |
+| ------- | ---- |
+| Auth session | Better Auth (`useSession`, cookies) |
+| API data | TanStack Query |
+| Theme, fonts | Zustand + `next-themes` |
+| Global loading | Zustand loader store |
 
-### Docker Resources
+See [docs/architecture.md](docs/architecture.md).
 
-- [Docker Documentation](https://docs.docker.com/)
-- [Docker Compose](https://docs.docker.com/compose/)
-- [BuildKit](https://docs.docker.com/build/buildkit/)
+## Auth routes
 
-## 🤝 Contributing
+Public (no session):
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+- `/{locale}` — Home
+- `/{locale}/auth/login`, `/auth/sign-up`, `/auth/forgot-password`
 
-## 📝 License
+Protected routes redirect to `/{locale}/auth/login`.
 
-This project is open source and available under the [MIT License](LICENSE).
+## Docker
+
+```bash
+make dev
+make deploy
+```
+
+Uses `pnpm-lock.yaml` automatically in the Dockerfile.

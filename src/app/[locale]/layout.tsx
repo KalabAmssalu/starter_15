@@ -1,20 +1,14 @@
 import { Geist, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 
-import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages } from "next-intl/server";
-import { Toaster } from "sonner";
+import { hasLocale } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
-import StoreProvider from "@/providers/Store-provider";
-import { AnalyticsProvider } from "@/providers/analytics-provider";
-import { EnvCheckerProvider } from "@/providers/env-checker-provider";
-import { NetworkProvider } from "@/providers/network-provider";
-import QueryProviders from "@/providers/query-provider";
-import { SettingsProvider } from "@/providers/settings-provider";
+import { Providers } from "@/providers";
 
 const geistSans = Geist({
-	variable: "--font-geist",
+	variable: "--font-geist-sans",
 	subsets: ["latin"],
 });
 
@@ -23,6 +17,10 @@ const poppins = Poppins({
 	weight: ["400", "500", "600", "700"],
 	variable: "--font-poppins",
 });
+
+export function generateStaticParams() {
+	return routing.locales.map((locale) => ({ locale }));
+}
 
 export default async function LocaleLayout({
 	children,
@@ -35,6 +33,8 @@ export default async function LocaleLayout({
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}
+
+	setRequestLocale(locale);
 	const messages = await getMessages();
 
 	return (
@@ -49,22 +49,7 @@ export default async function LocaleLayout({
 				className={`${geistSans.variable} ${poppins.variable} font-sans antialiased`}
 				suppressHydrationWarning
 			>
-				<EnvCheckerProvider>
-					<NetworkProvider>
-						<QueryProviders>
-							<StoreProvider>
-								<SettingsProvider>
-									<AnalyticsProvider>
-										<NextIntlClientProvider messages={messages}>
-											{children}
-											<Toaster position="bottom-right" />
-										</NextIntlClientProvider>
-									</AnalyticsProvider>
-								</SettingsProvider>
-							</StoreProvider>
-						</QueryProviders>
-					</NetworkProvider>
-				</EnvCheckerProvider>
+				<Providers messages={messages}>{children}</Providers>
 			</body>
 		</html>
 	);

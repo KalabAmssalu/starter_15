@@ -29,6 +29,16 @@ export const getFormattedDate = () => {
 
 export function parseMMDDYYYY(dateString: string): Date | null {
 	const [month, day, year] = dateString.split("/").map(Number);
+	if (
+		month === undefined ||
+		day === undefined ||
+		year === undefined ||
+		Number.isNaN(month) ||
+		Number.isNaN(day) ||
+		Number.isNaN(year)
+	) {
+		return null;
+	}
 	const date = new Date(year, month - 1, day);
 
 	if (

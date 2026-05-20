@@ -33,6 +33,7 @@ export const useSubscription = () => {
 	//   };
 
 	const hasFeature = (feature: keyof SubscriptionFeatures): boolean => {
+		if (!currentPlan) return false;
 		return !!currentPlan.features[feature];
 	};
 
@@ -40,6 +41,7 @@ export const useSubscription = () => {
 		feature: keyof SubscriptionFeatures,
 		value: number
 	): boolean => {
+		if (!currentPlan) return false;
 		const limit = currentPlan.features[feature];
 		return typeof limit === "number" ? value <= limit : !!limit;
 	};

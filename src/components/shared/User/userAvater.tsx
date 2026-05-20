@@ -1,8 +1,8 @@
 "use client";
 
 import { LogOut, User } from "lucide-react";
+import { useRouter } from "next/navigation";
 
-// import { useLogout } from "@/_service/query/auth-query/authQuery";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,21 +13,24 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useAppSelector } from "@/hooks/storehooks";
+import { authClient } from "@/lib/auth-client";
 import { getInitials } from "@/lib/utils/nameUtils";
 
 interface UserAvatarProps {
 	className?: string;
 }
 
-const UserAvatar = ({ className }: UserAvatarProps) => {
-	const { user, token } = useAppSelector(
-		(state) => state.currentUser.currentUser
-	);
-	const fullName = user ? `${user.first_name} ${user.last_name}`.trim() : "";
-	// const { mutate: signOut } = useLogout();
+const UserAvatar = ({ className: _className }: UserAvatarProps) => {
+	const router = useRouter();
+	const { data: session } = authClient.useSession();
+	const user = session?.user;
 
-	if (!token) return null;
+	if (!user) return null;
+
+	const handleSignOut = async () => {
+		await authClient.signOut();
+		router.refresh();
+	};
 
 	return (
 		<DropdownMenu>
@@ -35,13 +38,13 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
 				<Button
 					variant="ghost"
 					size="icon"
-					className="relative h-10 w-10 rounded-full border border-gray-200 hover:bg-gray-100/50 transition-colors"
+					className="relative h-10 w-10 rounded-full border border-gray-200 transition-colors hover:bg-gray-100/50"
 				>
-					{user?.first_name && user?.last_name ? (
+					{user.name ? (
 						<Avatar className="h-9 w-9">
-							<AvatarImage src={user?.avatar_url} alt={fullName} />
-							<AvatarFallback className="bg-primary/10 ">
-								{getInitials(fullName)}
+							<AvatarImage src={user.image ?? undefined} alt={user.name} />
+							<AvatarFallback className="bg-primary/10">
+								{getInitials(user.name)}
 							</AvatarFallback>
 						</Avatar>
 					) : (
@@ -54,14 +57,14 @@ const UserAvatar = ({ className }: UserAvatarProps) => {
 			<DropdownMenuContent align="end" className="w-56">
 				<DropdownMenuLabel className="font-normal">
 					<div className="flex flex-col space-y-1">
-						<p className="text-sm font-medium leading-none">{fullName}</p>
-						<p className="text-xs leading-none text-gray-500">{user?.email}</p>
+						<p className="text-sm font-medium leading-none">{user.name}</p>
+						<p className="text-xs leading-none text-gray-500">{user.email}</p>
 					</div>
 				</DropdownMenuLabel>
 				<DropdownMenuSeparator />
 				<DropdownMenuItem
-					className="cursor-pointer text-red-600 flex items-center gap-2"
-					onClick={() => {}}
+					className="flex cursor-pointer items-center gap-2 text-red-600"
+					onClick={handleSignOut}
 				>
 					<LogOut className="h-4 w-4" />
 					Log out

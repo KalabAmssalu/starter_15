@@ -1,23 +1,30 @@
 // eslint.config.mjs
 import { FlatCompat } from "@eslint/eslintrc";
 import js from "@eslint/js";
+import pluginQuery from "@tanstack/eslint-plugin-query";
 import tsPlugin from "@typescript-eslint/eslint-plugin";
 import tsParser from "@typescript-eslint/parser";
 import reactPlugin from "eslint-plugin-react";
 import path from "path";
 import { fileURLToPath } from "url";
 
-// Resolve __dirname for ES module
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Create FlatCompat instance with recommended config
 const compat = new FlatCompat({
 	baseDirectory: __dirname,
 	recommendedConfig: js.configs.recommended,
 });
 
 const eslintConfig = [
-	// Base configurations
+	{
+		ignores: [
+			"src/__tests__/**",
+			"src/__mocks__/**",
+			"jest.config.js",
+			"jest.env.ts",
+			"jest.setup.ts",
+		],
+	},
 	...compat.extends(
 		"next/core-web-vitals",
 		"eslint:recommended",
@@ -26,8 +33,7 @@ const eslintConfig = [
 		"plugin:react-hooks/recommended",
 		"prettier"
 	),
-
-	// Custom configuration
+	...pluginQuery.configs["flat/recommended"],
 	{
 		files: ["**/*.ts", "**/*.tsx"],
 		plugins: {
@@ -50,11 +56,6 @@ const eslintConfig = [
 			},
 		},
 		settings: {
-			"import/resolver": {
-				typescript: {
-					project: "./tsconfig.json",
-				},
-			},
 			react: {
 				version: "detect",
 			},
@@ -64,12 +65,8 @@ const eslintConfig = [
 			"prefer-arrow-callback": "error",
 			"prefer-template": "error",
 			quotes: ["error", "double"],
-
-			// React specific rules
 			"react/react-in-jsx-scope": "off",
 			"react/prop-types": "off",
-
-			// TypeScript rules
 			"@typescript-eslint/ban-ts-comment": [
 				"error",
 				{
@@ -96,31 +93,8 @@ const eslintConfig = [
 				},
 			],
 			"@typescript-eslint/no-explicit-any": "warn",
-			"@typescript-eslint/no-empty-interface": "off", // Changed to warning instead of error
+			"@typescript-eslint/no-empty-interface": "off",
 			"@typescript-eslint/no-empty-object-type": "off",
-
-			// Import rules
-			"import/no-unresolved": "error",
-			"import/named": "error",
-			"import/no-anonymous-default-export": "off", // Add this to allow anonymous default exports
-			"import/order": [
-				"warn",
-				{
-					groups: [
-						"builtin",
-						"external",
-						"internal",
-						"parent",
-						"sibling",
-						"index",
-					],
-					"newlines-between": "always",
-					alphabetize: {
-						order: "asc",
-						caseInsensitive: true,
-					},
-				},
-			],
 		},
 	},
 ];

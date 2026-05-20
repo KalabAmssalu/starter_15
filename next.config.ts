@@ -3,13 +3,31 @@ import { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
-	// Enable standalone output for optimized Docker builds
-	// This creates a minimal server with only necessary dependencies
 	output: "standalone",
-
-	// Ignore ESLint errors during build (fix them separately)
-	eslint: {
-		ignoreDuringBuilds: true,
+	poweredByHeader: false,
+	reactStrictMode: true,
+	experimental: {
+		optimizePackageImports: [
+			"lucide-react",
+			"@radix-ui/react-icons",
+			"better-auth",
+		],
+	},
+	serverExternalPackages: ["better-sqlite3"],
+	async headers() {
+		return [
+			{
+				source: "/(.*)",
+				headers: [
+					{ key: "X-Frame-Options", value: "DENY" },
+					{ key: "X-Content-Type-Options", value: "nosniff" },
+					{
+						key: "Referrer-Policy",
+						value: "strict-origin-when-cross-origin",
+					},
+				],
+			},
+		];
 	},
 };
 

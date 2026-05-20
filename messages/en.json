@@ -28,5 +28,13 @@
 		"getStarted": "Get Started",
 		"about": "About",
 		"contact": "Contact"
+	},
+	"Auth": {
+		"loginTitle": "Sign in",
+		"loginDescription": "Enter your credentials to access your account",
+		"signUpTitle": "Create account",
+		"signUpDescription": "Enter your details to get started",
+		"forgotTitle": "Reset password",
+		"forgotDescription": "Enter your email and we'll send reset instructions"
 	}
 }

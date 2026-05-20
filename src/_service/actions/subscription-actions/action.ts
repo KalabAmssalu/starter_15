@@ -1,4 +1,4 @@
-import axios from "axios";
+import { apiClient } from "@/lib/api/client";
 
 export interface SubscriptionResponse {
 	features: string[];
@@ -9,14 +9,13 @@ export interface SubscriptionResponse {
 
 export const subscriptionApi = {
 	async getUserFeatures(): Promise<SubscriptionResponse> {
-		const response = await axios.get("/api/subscription/features");
-		return response.data;
+		return apiClient<SubscriptionResponse>("/api/subscription/features");
 	},
 
 	async checkFeature(featureKey: string): Promise<boolean> {
-		const response = await axios.get(
+		const result = await apiClient<{ hasAccess: boolean }>(
 			`/api/subscription/check-feature/${featureKey}`
 		);
-		return response.data.hasAccess;
+		return result.hasAccess;
 	},
 };

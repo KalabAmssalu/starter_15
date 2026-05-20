@@ -17,7 +17,7 @@ pipeline {
         NODE_VERSION = '20'
         
         // Cache configuration
-        YARN_CACHE_FOLDER = "${WORKSPACE}/.yarn-cache"
+        PNPM_CACHE_FOLDER = "${WORKSPACE}/.pnpm-store"
         NEXT_CACHE_FOLDER = "${WORKSPACE}/.next/cache"
     }
 
@@ -67,7 +67,8 @@ pipeline {
                     sh """
                         node --version
                         npm --version
-                        yarn --version || npm install -g yarn
+                        corepack enable pnpm
+                        pnpm --version
                     """
                     
                     echo "✅ Node.js setup complete"
@@ -83,8 +84,8 @@ pipeline {
                     // Cache yarn dependencies
                     cache(maxCacheSize: 1000, caches: [
                         arbitraryFileCache(
-                            path: '.yarn-cache',
-                            cacheValidityDecidingFile: 'yarn.lock'
+                            path: '.pnpm-store',
+                            cacheValidityDecidingFile: 'pnpm-lock.yaml'
                         )
                     ]) {
                         echo "✅ Yarn cache restored"
@@ -110,7 +111,7 @@ pipeline {
                     
                     sh """
                         export YARN_CACHE_FOLDER=${YARN_CACHE_FOLDER}
-                        yarn install --frozen-lockfile --prefer-offline
+                        pnpm install --frozen-lockfile
                     """
                     
                     echo "✅ Dependencies installed"
@@ -124,7 +125,7 @@ pipeline {
                     steps {
                         script {
                             echo "🔍 Running ESLint..."
-                            sh 'yarn lint'
+                            sh 'pnpm lint'
                             echo "✅ ESLint passed"
                         }
                     }
@@ -134,7 +135,7 @@ pipeline {
                     steps {
                         script {
                             echo "🔍 Running TypeScript type check..."
-                            sh 'yarn check-types'
+                            sh 'pnpm check-types'
                             echo "✅ Type check passed"
                         }
                     }
@@ -144,7 +145,7 @@ pipeline {
                     steps {
                         script {
                             echo "🔍 Running Prettier format check..."
-                            sh 'yarn check-format'
+                            sh 'pnpm check-format'
                             echo "✅ Format check passed"
                         }
                     }
@@ -159,7 +160,7 @@ pipeline {
                     
                     sh """
                         export NEXT_TELEMETRY_DISABLED=1
-                        yarn build
+                        pnpm build
                     """
                     
                     echo "✅ Application built successfully"
