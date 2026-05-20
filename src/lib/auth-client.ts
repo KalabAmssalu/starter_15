@@ -1,12 +1,11 @@
 import { createAuthClient } from "better-auth/react";
 
+import { getApiBaseUrl } from "@/lib/auth/api-url";
+
 /**
- * Client for Better Auth. Uses signIn.email, signUp.email, signOut, useSession,
- * and forgotPassword / resetPassword on the client.
+ * Better Auth client — talks to the NestJS backend, not Next.js API routes.
+ * Uses signIn.email, signUp.email, signOut, useSession, and password reset.
  */
 export const authClient = createAuthClient({
-	baseURL:
-		typeof window !== "undefined"
-			? window.location.origin
-			: (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+	baseURL: getApiBaseUrl(),
 });

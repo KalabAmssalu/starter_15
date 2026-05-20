@@ -28,7 +28,6 @@ const nextConfig: NextConfig = {
 			"@radix-ui/react-select",
 		],
 	},
-	serverExternalPackages: ["better-sqlite3"],
 	eslint: {
 		ignoreDuringBuilds: isDockerBuild,
 	},

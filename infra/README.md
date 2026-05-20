@@ -5,7 +5,7 @@ Vercel-style flow: **build on the host**, **run a minimal runtime image**. No `p
 ## Quick start
 
 ```bash
-cp .env.example .env   # configure BETTER_AUTH_*, DATABASE_URL, etc.
+cp .env.example .env   # configure NEXT_PUBLIC_* URLs
 pnpm install
 pnpm docker:up         # build + start
 ```
@@ -16,7 +16,7 @@ Or step by step:
 pnpm build:docker      # Next.js standalone output (Turbopack)
 pnpm docker:pack       # Docker image (~10–30s)
 pnpm docker:run        # compose up -d
-curl http://localhost:3000/api/health
+curl http://localhost:3000
 ```
 
 ## Layout
@@ -27,17 +27,11 @@ curl http://localhost:3000/api/health
 | `docker-compose.yml` | Single `app` service                                       |
 | `Makefile`           | `make pack`, `make up`, `make down`                        |
 
-## Native modules (better-sqlite3)
-
-The app build runs on your **host OS**. Linux containers need Linux-native binaries.
-
-- **Local dev on Windows/macOS:** use `DATABASE_URL` with Postgres in Docker, or build inside WSL/Linux before `docker:pack`.
-- **Production:** build on Linux CI, then `docker:pack`.
-
 ## Environment
 
 Compose loads `../.env`. Required at runtime:
 
-- `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`
-- `DATABASE_URL` (Postgres recommended in containers)
 - `NEXT_PUBLIC_APP_URL`
+- `NEXT_PUBLIC_API_URL` (NestJS backend — not used by the container itself, but baked into the client bundle at build time)
+
+Build the Docker image **after** setting env vars so `NEXT_PUBLIC_*` values are embedded in the client bundle.

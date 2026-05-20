@@ -5,6 +5,7 @@ import {
 } from "next/server";
 
 import { defaultLocale } from "@/i18n/config";
+import { getAuthSessionUrl } from "@/lib/auth/api-url";
 import {
 	getLocaleFromPathname,
 	getLoginPath,
@@ -15,14 +16,11 @@ import { type MiddlewareFactory } from "./types";
 
 async function isAuthenticated(request: NextRequest): Promise<boolean> {
 	try {
-		const response = await fetch(
-			new URL("/api/auth/get-session", request.url),
-			{
-				headers: {
-					cookie: request.headers.get("cookie") ?? "",
-				},
-			}
-		);
+		const response = await fetch(getAuthSessionUrl(), {
+			headers: {
+				cookie: request.headers.get("cookie") ?? "",
+			},
+		});
 
 		if (!response.ok) return false;
 

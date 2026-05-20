@@ -1,11 +1,11 @@
-import { env } from "@/env";
+import { getApiBaseUrl } from "@/lib/auth/api-url";
 
 type RequestOptions = RequestInit & {
 	params?: Record<string, string>;
 };
 
 function buildUrl(path: string, params?: Record<string, string>) {
-	const base = env.NEXT_PUBLIC_API_URL ?? env.NEXT_PUBLIC_URL ?? "";
+	const base = getApiBaseUrl();
 	const url = new URL(path.startsWith("/") ? path : `/${path}`, base);
 	if (params) {
 		Object.entries(params).forEach(([key, value]) => {

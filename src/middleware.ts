@@ -17,6 +17,6 @@ export const config = {
 	matcher: [
 		"/",
 		"/(am|en)/:path*",
-		"/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|docs/.*).*)",
+		"/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|docs/.*).*)",
 	],
 };

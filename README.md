@@ -1,13 +1,13 @@
-# Next.js Starter Template
+# Next.js Frontend Starter
 
-A frontend-first Next.js 15 boilerplate with Better Auth, Zustand, TanStack Query, and pnpm.
+A frontend-only Next.js 15 boilerplate with Better Auth client, Zustand, TanStack Query, and pnpm. Designed to pair with an external NestJS (or any REST) backend.
 
 ## Features
 
-- **Next.js 15** — App Router, Server Components, Turbopack dev
-- **Better Auth** — Email/password auth with Drizzle + SQLite (Postgres-ready)
+- **Next.js 15** — App Router, client components, Turbopack dev
+- **Better Auth client** — Sign-in/up against your NestJS API (`NEXT_PUBLIC_API_URL`)
 - **Zustand** — Lightweight client state for UI preferences and loaders
-- **TanStack Query** — SSR-safe server/API data caching
+- **TanStack Query** — API data caching and mutations
 - **next-intl** — Locale routing (`en`, `am`)
 - **shadcn/ui** — Accessible components with Tailwind CSS 4
 - **pnpm** — Fast, disk-efficient package manager
@@ -18,30 +18,18 @@ A frontend-first Next.js 15 boilerplate with Better Auth, Zustand, TanStack Quer
 ```bash
 cp .env.example .env
 pnpm install
-pnpm db:push
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Point `NEXT_PUBLIC_API_URL` at your NestJS backend (default `http://localhost:3001`).
 
 ### Environment variables
 
-| Variable              | Description                             |
-| --------------------- | --------------------------------------- |
-| `BETTER_AUTH_SECRET`  | Min 32 chars (required in production)   |
-| `BETTER_AUTH_URL`     | App URL, e.g. `http://localhost:3000`   |
-| `DATABASE_URL`        | SQLite: `file:./dev.db` or Postgres URL |
-| `NEXT_PUBLIC_APP_URL` | Public app URL for auth client          |
-
-### Database
-
-```bash
-pnpm db:push      # Apply schema to local SQLite
-pnpm db:generate  # Generate migrations
-pnpm db:studio    # Open Drizzle Studio
-```
-
-For production, switch `DATABASE_URL` to Postgres and update the Drizzle dialect in [`drizzle.config.ts`](drizzle.config.ts).
+| Variable              | Description                                        |
+| --------------------- | -------------------------------------------------- |
+| `NEXT_PUBLIC_URL`     | Next.js frontend URL, e.g. `http://localhost:3000` |
+| `NEXT_PUBLIC_APP_URL` | Public app URL (used as fallback)                  |
+| `NEXT_PUBLIC_API_URL` | NestJS backend URL, e.g. `http://localhost:3001`   |
 
 ## Scripts
 
@@ -61,11 +49,9 @@ For production, switch `DATABASE_URL` to Postgres and update the Drizzle dialect
 src/
 ├── app/[locale]/auth/              # Login, sign-up, forgot-password
 ├── app/[locale]/admin/groups/      # Groups admin routes
-├── app/api/auth/                   # Better Auth handler
 ├── features/admin/features/groups/ # Reference feature module
 ├── components/auth/                # Auth form client islands
-├── db/                             # Drizzle schema + client
-├── lib/                            # Auth, API client, routes
+├── lib/                            # Auth client, API client, routes
 ├── stores/                         # Zustand (settings, loaders)
 └── providers/                      # App provider tree
 
@@ -75,12 +61,12 @@ docs/                               # Architecture & module standards
 
 ## State management
 
-| Concern        | Tool                                |
-| -------------- | ----------------------------------- |
-| Auth session   | Better Auth (`useSession`, cookies) |
-| API data       | TanStack Query                      |
-| Theme, fonts   | Zustand + `next-themes`             |
-| Global loading | Zustand loader store                |
+| Concern        | Tool                              |
+| -------------- | --------------------------------- |
+| Auth session   | Better Auth client (`useSession`) |
+| API data       | TanStack Query                    |
+| Theme, fonts   | Zustand + `next-themes`           |
+| Global loading | Zustand loader store              |
 
 See [docs/architecture.md](docs/architecture.md).
 
@@ -91,7 +77,7 @@ Public (no session):
 - `/{locale}` — Home
 - `/{locale}/auth/login`, `/auth/sign-up`, `/auth/forgot-password`
 
-Protected routes redirect to `/{locale}/auth/login`.
+Protected routes redirect to `/{locale}/auth/login`. Session checks call your NestJS backend at `{NEXT_PUBLIC_API_URL}/api/auth/get-session`.
 
 ## Docker (local)
 
