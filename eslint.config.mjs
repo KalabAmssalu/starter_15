@@ -19,6 +19,7 @@ const eslintConfig = [
 	{
 		ignores: [
 			"src/__tests__/**",
+			"src/features/**/tests/**",
 			"src/__mocks__/**",
 			"jest.config.js",
 			"jest.env.ts",

@@ -1,36 +1,22 @@
 import { subscriptionPlans } from "@/lib/subscription/plans";
 import { type SubscriptionFeatures } from "@/lib/subscription/types";
 
-export const useSubscription = () => {
-	//   const userSubscription = useAppSelector((state) => state.currentUser.currentUser.user?.subscription);
-	const userSubscription = {
-		tier: "free",
-		name: "Free Plan",
-		price: 0,
-		features: {
-			canAccessAnalytics: false,
-			maxProjects: 1,
-			maxStorage: 100, // MB
-			supportPriority: "normal",
-			customTheme: false,
-			apiAccess: false,
-		},
-	};
-	const currentPlan = subscriptionPlans[userSubscription?.tier || "free"];
+const FREE_TIER = {
+	tier: "free",
+	name: "Free Plan",
+	price: 0,
+	features: {
+		canAccessAnalytics: false,
+		maxProjects: 1,
+		maxStorage: 100,
+		supportPriority: "normal" as const,
+		customTheme: false,
+		apiAccess: false,
+	},
+};
 
-	// TODO => this is the api subscription checking
-
-	//     const { data: subscription, isLoading } = useQuery({
-	//     queryKey: ["subscription-features"],
-	//     queryFn: () => subscriptionApi.getUserFeatures(),
-	//   });
-	// const hasFeature = async (feature: string): Promise<boolean> => {
-	//     try {
-	//       return await subscriptionApi.checkFeature(feature);
-	//     } catch {
-	//       return false;
-	//     }
-	//   };
+export function useSubscription() {
+	const currentPlan = subscriptionPlans[FREE_TIER.tier];
 
 	const hasFeature = (feature: keyof SubscriptionFeatures): boolean => {
 		if (!currentPlan) return false;
@@ -51,4 +37,4 @@ export const useSubscription = () => {
 		hasFeature,
 		isFeatureAvailable,
 	};
-};
+}

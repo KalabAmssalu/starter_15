@@ -24,12 +24,12 @@ flowchart TB
 
 ## State boundaries
 
-| Layer | Tool | Use for |
-| ----- | ---- | ------- |
-| Auth | Better Auth | Sessions, sign-in/up, password reset |
-| Server/API data | TanStack Query | Fetched data, caching, mutations |
-| UI preferences | Zustand (`useSettingsStore`) | Theme, font size, font family |
-| Loading UI | Zustand (`useLoaderStore`) | Global loading overlay |
+| Layer           | Tool                         | Use for                              |
+| --------------- | ---------------------------- | ------------------------------------ |
+| Auth            | Better Auth                  | Sessions, sign-in/up, password reset |
+| Server/API data | TanStack Query               | Fetched data, caching, mutations     |
+| UI preferences  | Zustand (`useSettingsStore`) | Theme, font size, font family        |
+| Loading UI      | Zustand (`useLoaderStore`)   | Global loading overlay               |
 
 Do not store auth user in Zustand — use `authClient.useSession()`.
 
@@ -51,6 +51,10 @@ Do not store auth user in Zustand — use `authClient.useSession()`.
 ## Package manager
 
 This project uses **pnpm**. Run `pnpm install` — do not use yarn or npm lockfiles.
+
+## Infrastructure
+
+Docker, Compose, Jenkins, and deployment helpers are under [`infra/`](../infra/README.md). Run `make dev` or `make deploy` from the repo root.
 
 ## Production checklist
 

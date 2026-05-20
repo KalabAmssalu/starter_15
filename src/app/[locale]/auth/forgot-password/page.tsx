@@ -8,10 +8,7 @@ export default async function ForgotPasswordPage() {
 
 	return (
 		<div className="flex min-h-[80vh] items-center justify-center px-4 py-12">
-			<AuthCard
-				title={t("forgotTitle")}
-				description={t("forgotDescription")}
-			>
+			<AuthCard title={t("forgotTitle")} description={t("forgotDescription")}>
 				<ForgotPasswordForm />
 			</AuthCard>
 		</div>

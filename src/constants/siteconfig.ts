@@ -1,85 +1,38 @@
 import { type SidebarNavItem } from "@/types/UI/system.types";
 
 export const siteConfig = {
-	name: "Toorax",
+	name: "Next.js Starter",
 	description:
-		"Modern Web Development Boilerplate with Next.js, TypeScript, and Tailwind CSS",
-	version: "0.0.1",
+		"Frontend-first Next.js boilerplate with Better Auth, Zustand, and TanStack Query",
+	version: "0.1.0",
 	appPublisher: "KABA Software Development",
 	author: {
 		name: "Kalab Amssalu",
 		email: "kalishdesandy@gmail.com",
 		url: "https://github.com/kalabAmssalu",
 	},
-	url: process.env.NEXT_PUBLIC_URL || "http://localhost:3000",
+	url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
 	ogImage: "/og.jpg",
 	links: {
 		github: "https://github.com/kalabAmssalu",
-		docs: "/docs",
+		docs: "/admin/groups",
 		twitter: "@kalabAmssalu",
 	},
 	mainNav: [
-		{
-			title: "Home",
-			href: "/",
-		},
-		{
-			title: "Documentation",
-			href: "/docs",
-		},
-		{
-			title: "Components",
-			href: "/components",
-		},
-		{
-			title: "Examples",
-			href: "/examples",
-		},
+		{ title: "Home", href: "/" },
+		{ title: "Groups", href: "/admin/groups" },
 	],
-	sidebarNav: [
-		{
-			title: "Getting Started",
-			href: "/docs/getting-started", // Add href for parent items
-			items: [
-				{
-					title: "Introduction",
-					href: "/docs/introduction",
-					items: [],
-				},
-				{
-					title: "Installation",
-					href: "/docs/installation",
-					items: [],
-				},
-			],
-		},
-		{
-			title: "Components",
-			href: "/docs/components", // Add href for parent items
-			items: [
-				{
-					title: "UI Components",
-					href: "/docs/components/ui",
-					items: [],
-				},
-				{
-					title: "Form Elements",
-					href: "/docs/components/form",
-					items: [],
-				},
-			],
-		},
-	] as SidebarNavItem[],
+	sidebarNav: [] as SidebarNavItem[],
 	settings: {
 		themeToggle: true,
 		languageSelector: true,
 		authEnabled: true,
-		searchEnabled: true,
+		searchEnabled: false,
 	},
 	features: {
 		authentication: {
 			enabled: true,
-			providers: ["credentials", "google", "github"],
+			providers: ["credentials"],
 		},
 		i18n: {
 			defaultLocale: "en",
@@ -93,10 +46,10 @@ export const siteConfig = {
 			framework: "Next.js",
 			language: "TypeScript",
 			styling: "Tailwind CSS",
-			components: "Shadcn UI",
-			stateManagement: "Redux Toolkit",
-			api: "REST/GraphQL Ready",
-			testing: "Jest & React Testing Library",
+			components: "shadcn/ui",
+			stateManagement: "Zustand",
+			api: "TanStack Query + fetch",
+			testing: "Jest",
 		},
 	},
 	api: {
@@ -117,8 +70,8 @@ export const siteConfig = {
 		},
 	},
 	seo: {
-		titleTemplate: "%s | Toorax",
-		defaultTitle: "Toorax - Modern Web Development Boilerplate",
+		titleTemplate: "%s | Next.js Starter",
+		defaultTitle: "Next.js Starter",
 		robotsEnabled: process.env.NODE_ENV === "production",
 	},
 	layout: {
@@ -134,7 +87,6 @@ export const siteConfig = {
 	},
 	support: {
 		email: "kalishdesandy@gmail.com",
-		documentation: "/docs",
 		issues: "https://github.com/kalabAmssalu/issues",
 	},
 };

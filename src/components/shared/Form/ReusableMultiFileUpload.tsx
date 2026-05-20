@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { FileTextIcon, Upload, X } from "lucide-react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -12,7 +13,6 @@ import {
 	type UseMultipleFileUploadProps,
 	useMultipleFileUpload,
 } from "@/hooks/use-multiFileupload";
-import { useToast } from "@/hooks/use-toast";
 
 interface MultipleFileUploaderProps extends UseMultipleFileUploadProps {
 	onUpload: (files: File[]) => Promise<void>;
@@ -39,26 +39,19 @@ export function MultipleFileUploader({
 	const [uploading, setUploading] = useState(false);
 	const [uploadProgress, setUploadProgress] = useState(0);
 	const [uploadedFiles, setUploadedFiles] = useState<FileWithPreview[]>([]);
-	const { toast } = useToast();
-
 	const handleUpload = async () => {
 		setUploading(true);
 		setUploadProgress(0);
 		try {
 			await onUpload(files);
 			setUploadProgress(100);
-			toast({
-				title: "Success",
-				description: `${files.length} file${files.length > 1 ? "s" : ""} uploaded successfully!`,
-			});
+			toast.success(
+				`${files.length} file${files.length > 1 ? "s" : ""} uploaded successfully!`
+			);
 			setUploadedFiles([...files]);
 			setFiles([]);
-		} catch (error) {
-			toast({
-				title: "Error",
-				description: "Failed to upload files. Please try again.",
-				variant: "destructive",
-			});
+		} catch {
+			toast.error("Failed to upload files. Please try again.");
 		} finally {
 			setUploading(false);
 		}

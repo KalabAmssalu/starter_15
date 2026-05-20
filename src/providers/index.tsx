@@ -4,11 +4,12 @@ import type { ReactNode } from "react";
 
 import type { AbstractIntlMessages } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
-import { Toaster } from "sonner";
 
+import { Toaster } from "@/components/ui/sonner";
 import { AnalyticsProvider } from "@/providers/analytics-provider";
 import { LoadingProvider } from "@/providers/loading-provider";
 import { NetworkProvider } from "@/providers/network-provider";
+import { PermissionProvider } from "@/providers/permission-provider";
 import QueryProviders from "@/providers/query-provider";
 import { SettingsProvider } from "@/providers/settings-provider";
 
@@ -22,14 +23,16 @@ export function Providers({ children, messages }: ProvidersProps) {
 		<NetworkProvider>
 			<QueryProviders>
 				<SettingsProvider>
-					<AnalyticsProvider>
-						<NextIntlClientProvider messages={messages}>
-							<LoadingProvider>
-								{children}
-								<Toaster position="bottom-right" />
-							</LoadingProvider>
-						</NextIntlClientProvider>
-					</AnalyticsProvider>
+					<PermissionProvider>
+						<AnalyticsProvider>
+							<NextIntlClientProvider messages={messages}>
+								<LoadingProvider>
+									{children}
+									<Toaster position="bottom-right" />
+								</LoadingProvider>
+							</NextIntlClientProvider>
+						</AnalyticsProvider>
+					</PermissionProvider>
 				</SettingsProvider>
 			</QueryProviders>
 		</NetworkProvider>

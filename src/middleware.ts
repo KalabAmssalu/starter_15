@@ -4,7 +4,12 @@ import { withErrorHandler } from "./middlewares/withErrorHandler";
 import { withIntl } from "./middlewares/withIntl";
 import { withLogging } from "./middlewares/withLogging";
 
-const middleware = [withIntl, withAuthentication, withLogging, withErrorHandler];
+const middleware = [
+	withIntl,
+	withAuthentication,
+	withLogging,
+	withErrorHandler,
+];
 
 export default stackMiddlewares(middleware);
 

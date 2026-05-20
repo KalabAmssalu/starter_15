@@ -10,7 +10,5 @@ module.exports = {
 	},
 	modulePathIgnorePatterns: ["<rootDir>/.next/"],
 	testPathIgnorePatterns: ["<rootDir>/.next/", "<rootDir>/node_modules/"],
-	transformIgnorePatterns: [
-		"/node_modules/(?!(jose|next-intl|use-intl)/)",
-	],
+	transformIgnorePatterns: ["/node_modules/(?!(jose|next-intl|use-intl)/)"],
 };

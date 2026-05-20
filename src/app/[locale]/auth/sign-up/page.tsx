@@ -8,10 +8,7 @@ export default async function SignUpPage() {
 
 	return (
 		<div className="flex min-h-[80vh] items-center justify-center px-4 py-12">
-			<AuthCard
-				title={t("signUpTitle")}
-				description={t("signUpDescription")}
-			>
+			<AuthCard title={t("signUpTitle")} description={t("signUpDescription")}>
 				<SignUpForm />
 			</AuthCard>
 		</div>

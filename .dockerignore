@@ -50,7 +50,5 @@ eslint.config.mjs
 jest.config.ts
 tsconfig.tsbuildinfo
 
-# Docker
-Dockerfile
-docker-compose.yml
-.dockerignore
+# Infra (not needed in app image)
+infra/

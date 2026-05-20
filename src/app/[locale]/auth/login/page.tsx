@@ -8,10 +8,7 @@ export default async function LoginPage() {
 
 	return (
 		<div className="flex min-h-[80vh] items-center justify-center px-4 py-12">
-			<AuthCard
-				title={t("loginTitle")}
-				description={t("loginDescription")}
-			>
+			<AuthCard title={t("loginTitle")} description={t("loginDescription")}>
 				<LoginForm />
 			</AuthCard>
 		</div>

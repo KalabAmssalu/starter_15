@@ -1,5 +1,5 @@
-import { AUTH_PATHS } from "@/lib/auth/paths";
 import { defaultLocale, locales } from "@/i18n/config";
+import { AUTH_PATHS } from "@/lib/auth/paths";
 
 export { AUTH_PATHS };
 

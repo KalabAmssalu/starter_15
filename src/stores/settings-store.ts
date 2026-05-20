@@ -17,8 +17,7 @@ export const useSettingsStore = create<SettingsStore>()(
 	persist(
 		(set) => ({
 			...defaultSettings,
-			updateSettings: (partial) =>
-				set((state) => ({ ...state, ...partial })),
+			updateSettings: (partial) => set((state) => ({ ...state, ...partial })),
 		}),
 		{
 			name: "userSettings",

@@ -12,8 +12,7 @@ const globalForDb = globalThis as unknown as {
 	sqlite: Database.Database | undefined;
 };
 
-const sqlite =
-	globalForDb.sqlite ?? new Database(getDatabasePath());
+const sqlite = globalForDb.sqlite ?? new Database(getDatabasePath());
 
 if (process.env.NODE_ENV !== "production") {
 	globalForDb.sqlite = sqlite;

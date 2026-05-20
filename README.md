@@ -26,12 +26,12 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Environment variables
 
-| Variable | Description |
-| -------- | ----------- |
-| `BETTER_AUTH_SECRET` | Min 32 chars (required in production) |
-| `BETTER_AUTH_URL` | App URL, e.g. `http://localhost:3000` |
-| `DATABASE_URL` | SQLite: `file:./dev.db` or Postgres URL |
-| `NEXT_PUBLIC_APP_URL` | Public app URL for auth client |
+| Variable              | Description                             |
+| --------------------- | --------------------------------------- |
+| `BETTER_AUTH_SECRET`  | Min 32 chars (required in production)   |
+| `BETTER_AUTH_URL`     | App URL, e.g. `http://localhost:3000`   |
+| `DATABASE_URL`        | SQLite: `file:./dev.db` or Postgres URL |
+| `NEXT_PUBLIC_APP_URL` | Public app URL for auth client          |
 
 ### Database
 
@@ -45,36 +45,40 @@ For production, switch `DATABASE_URL` to Postgres and update the Drizzle dialect
 
 ## Scripts
 
-| Script | Description |
-| ------ | ----------- |
-| `pnpm dev` | Dev server (Turbopack) |
-| `pnpm build` | Production build |
-| `pnpm start` | Production server |
-| `pnpm test` | Jest unit tests |
+| Script          | Description                      |
+| --------------- | -------------------------------- |
+| `pnpm dev`      | Dev server (Turbopack)           |
+| `pnpm build`    | Production build                 |
+| `pnpm start`    | Production server                |
+| `pnpm test`     | Jest unit tests                  |
 | `pnpm test-all` | Types, format, lint, test, build |
 
 ## Project structure
 
 ```
 src/
-├── app/[locale]/auth/   # Login, sign-up, forgot-password
-├── app/api/auth/        # Better Auth handler
-├── components/auth/     # Auth form client islands
-├── db/                  # Drizzle schema + client
-├── lib/auth.ts          # Better Auth server config
-├── lib/auth-client.ts   # Client auth hooks
-├── stores/              # Zustand (settings, loaders)
-└── providers/           # Query, settings, analytics
+├── app/[locale]/auth/              # Login, sign-up, forgot-password
+├── app/[locale]/admin/groups/      # Groups admin routes
+├── app/api/auth/                   # Better Auth handler
+├── features/admin/features/groups/ # Reference feature module
+├── components/auth/                # Auth form client islands
+├── db/                             # Drizzle schema + client
+├── lib/                            # Auth, API client, routes
+├── stores/                         # Zustand (settings, loaders)
+└── providers/                      # App provider tree
+
+infra/                              # Docker, Jenkins, Makefile
+docs/                               # Architecture & module standards
 ```
 
 ## State management
 
-| Concern | Tool |
-| ------- | ---- |
-| Auth session | Better Auth (`useSession`, cookies) |
-| API data | TanStack Query |
-| Theme, fonts | Zustand + `next-themes` |
-| Global loading | Zustand loader store |
+| Concern        | Tool                                |
+| -------------- | ----------------------------------- |
+| Auth session   | Better Auth (`useSession`, cookies) |
+| API data       | TanStack Query                      |
+| Theme, fonts   | Zustand + `next-themes`             |
+| Global loading | Zustand loader store                |
 
 See [docs/architecture.md](docs/architecture.md).
 
@@ -87,11 +91,16 @@ Public (no session):
 
 Protected routes redirect to `/{locale}/auth/login`.
 
-## Docker
+## Docker & CI
+
+Infrastructure lives in [`infra/`](infra/README.md):
 
 ```bash
-make dev
-make deploy
+make dev       # Development compose stack
+make deploy    # Production build + up
+make health    # Check /api/health
 ```
 
-Uses `pnpm-lock.yaml` automatically in the Dockerfile.
+Jenkins pipeline: set **Script Path** to `infra/Jenkinsfile`.
+
+Production images use `infra/Dockerfile` with the repository root as build context.
