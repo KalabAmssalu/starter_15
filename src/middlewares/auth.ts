@@ -9,12 +9,31 @@ import {
 	resolveAuthRedirect,
 } from "@/lib/routes";
 
+const SESSION_FETCH_TIMEOUT_MS = 5_000;
+const E2E_SESSION_COOKIE = "e2e-session";
+
+/**
+ * Playwright sets `e2e-session=1` in development only (see e2e/admin-groups.spec.ts).
+ * Not honored in production builds.
+ */
+function hasE2eSession(request: NextRequest): boolean {
+	if (process.env.NODE_ENV !== "development") {
+		return false;
+	}
+	return request.cookies.get(E2E_SESSION_COOKIE)?.value === "1";
+}
+
 export async function isAuthenticated(request: NextRequest): Promise<boolean> {
+	if (hasE2eSession(request)) {
+		return true;
+	}
+
 	try {
 		const response = await fetch(getAuthSessionUrl(), {
 			headers: {
 				cookie: request.headers.get("cookie") ?? "",
 			},
+			signal: AbortSignal.timeout(SESSION_FETCH_TIMEOUT_MS),
 		});
 
 		if (!response.ok) return false;

@@ -49,7 +49,9 @@ export default async function LocaleLayout({
 				className={`${geistSans.variable} ${poppins.variable} font-sans antialiased`}
 				suppressHydrationWarning
 			>
-				<Providers messages={messages}>{children}</Providers>
+				<Providers locale={locale} messages={messages}>
+					{children}
+				</Providers>
 			</body>
 		</html>
 	);

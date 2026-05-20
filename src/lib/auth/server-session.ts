@@ -17,8 +17,25 @@ export type ServerSession = {
 	session?: Record<string, unknown>;
 };
 
+const E2E_SESSION_COOKIE = "e2e-session";
+
 export async function getServerSession(): Promise<ServerSession | null> {
 	const cookieStore = await cookies();
+
+	if (
+		process.env.NODE_ENV === "development" &&
+		cookieStore.get(E2E_SESSION_COOKIE)?.value === "1"
+	) {
+		return {
+			user: {
+				id: "e2e-user",
+				email: "e2e@test.com",
+				name: "E2E User",
+				role: "admin",
+			},
+		};
+	}
+
 	const cookieHeader = cookieStore
 		.getAll()
 		.map((c) => `${c.name}=${c.value}`)
@@ -32,6 +49,7 @@ export async function getServerSession(): Promise<ServerSession | null> {
 		const response = await fetch(getAuthSessionUrl(), {
 			headers: { cookie: cookieHeader },
 			cache: "no-store",
+			signal: AbortSignal.timeout(5_000),
 		});
 
 		if (!response.ok) {
