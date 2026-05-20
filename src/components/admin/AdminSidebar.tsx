@@ -58,9 +58,8 @@ export function AdminSidebar() {
 							{visibleNav.map((item) => {
 								if (!item.href) return null;
 								const navKey =
-									NAV_TITLE_KEYS[
-										item.title as keyof typeof NAV_TITLE_KEYS
-									] ?? "groups";
+									NAV_TITLE_KEYS[item.title as keyof typeof NAV_TITLE_KEYS] ??
+									"groups";
 								const Icon = NAV_ICONS[navKey] ?? UsersRound;
 								const active =
 									pathname === item.href ||

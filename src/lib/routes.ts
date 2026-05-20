@@ -28,10 +28,7 @@ export function stripLocalePrefix(pathname: string): string {
 
 export function isAdminPath(pathname: string): boolean {
 	const withoutLocale = stripLocalePrefix(pathname);
-	return (
-		withoutLocale === "/admin" ||
-		withoutLocale.startsWith("/admin/")
-	);
+	return withoutLocale === "/admin" || withoutLocale.startsWith("/admin/");
 }
 
 export function isPublicPath(pathname: string): boolean {

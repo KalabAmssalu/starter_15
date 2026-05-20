@@ -4,7 +4,9 @@ import { getMutationErrorMessage, isApiError } from "./errors";
 
 export function toastMutationError(error: unknown, fallback?: string) {
 	const message = getMutationErrorMessage(error);
-	toast.error(fallback && message === "An unexpected error occurred." ? fallback : message);
+	toast.error(
+		fallback && message === "An unexpected error occurred." ? fallback : message
+	);
 
 	if (isApiError(error) && error.fieldErrors) {
 		for (const [field, value] of Object.entries(error.fieldErrors)) {

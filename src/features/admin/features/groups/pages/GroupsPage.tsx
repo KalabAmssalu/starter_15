@@ -12,9 +12,9 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 
+import { GroupStatsCards } from "../components/GroupStatsCards";
 import { GroupsCreateButton } from "../components/GroupsCreateButton";
 import { GroupsEmptyState } from "../components/GroupsEmptyState";
-import { GroupStatsCards } from "../components/GroupStatsCards";
 import { GroupsTable } from "../components/GroupsTable";
 import { useGroupSearch } from "../hooks/useGroupSearch";
 import { useDeleteGroupMutation } from "../service/mutations/group.mutation";
@@ -54,8 +54,7 @@ export function GroupsPage() {
 				<div>
 					<h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
 					<p className="text-sm text-muted-foreground">
-						{t("subtitle")}{" "}
-						{isRefreshing ? t("refreshing") : ""}
+						{t("subtitle")} {isRefreshing ? t("refreshing") : ""}
 					</p>
 				</div>
 				<GroupsCreateButton />

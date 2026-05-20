@@ -7,7 +7,9 @@ describe("middleware auth decisions", () => {
 				resolveAuthRedirect({
 					pathname: path,
 					authenticated: false,
-					loginPath: path.startsWith("/am") ? "/am/auth/login" : "/en/auth/login",
+					loginPath: path.startsWith("/am")
+						? "/am/auth/login"
+						: "/en/auth/login",
 					homePath: path.startsWith("/am") ? "/am" : "/en",
 				})
 			).toMatch(/\/auth\/login$/);

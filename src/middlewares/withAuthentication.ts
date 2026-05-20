@@ -1,7 +1,4 @@
-import {
-	type NextFetchEvent,
-	type NextRequest,
-} from "next/server";
+import { type NextFetchEvent, type NextRequest } from "next/server";
 
 import { handleAuth } from "@/middlewares/auth";
 

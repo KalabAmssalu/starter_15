@@ -78,11 +78,11 @@ Policies for admin components live in [`admin-components.json`](../src/permissio
 
 ## Caching strategy
 
-| Area              | Strategy                                      |
-| ----------------- | --------------------------------------------- |
-| Locale marketing  | Static where possible (`generateStaticParams`) |
-| Admin shell       | `force-dynamic` (session cookies)             |
-| Groups list/detail| Client TanStack Query (`staleTime: 60s`)      |
+| Area               | Strategy                                       |
+| ------------------ | ---------------------------------------------- |
+| Locale marketing   | Static where possible (`generateStaticParams`) |
+| Admin shell        | `force-dynamic` (session cookies)              |
+| Groups list/detail | Client TanStack Query (`staleTime: 60s`)       |
 
 ## Package manager
 

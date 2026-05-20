@@ -22,8 +22,7 @@ export function AdminHeader() {
 
 	const segments = pathname.split("/").filter(Boolean);
 	const adminIndex = segments.indexOf("admin");
-	const trail =
-		adminIndex >= 0 ? segments.slice(adminIndex + 1) : segments;
+	const trail = adminIndex >= 0 ? segments.slice(adminIndex + 1) : segments;
 
 	return (
 		<header className="flex h-14 shrink-0 items-center gap-3 border-b px-4">
