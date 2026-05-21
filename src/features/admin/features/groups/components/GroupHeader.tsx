@@ -1,6 +1,7 @@
 "use client";
 
 import type { GroupModel } from "../types/group.types";
+import { GroupEditButton } from "./GroupEditButton";
 import { GroupSyncBadge } from "./GroupSyncBadge";
 
 export function GroupHeader({ group }: { group: GroupModel }) {
@@ -12,7 +13,10 @@ export function GroupHeader({ group }: { group: GroupModel }) {
 					<p className="mt-1 text-muted-foreground">{group.description}</p>
 				) : null}
 			</div>
-			<GroupSyncBadge status={group.syncStatus} />
+			<div className="flex flex-wrap items-center gap-2">
+				<GroupEditButton groupId={group.id} />
+				<GroupSyncBadge status={group.syncStatus} />
+			</div>
 		</div>
 	);
 }

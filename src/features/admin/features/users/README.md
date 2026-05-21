@@ -1,5 +1,17 @@
-# Users module (placeholder)
+# Users module
 
-Thin placeholder until NestJS user endpoints exist. Copy structure from [Groups](../groups/README.md) when implementing CRUD.
+List-only admin module with mock data until NestJS user endpoints exist.
 
-See [docs/MODULAR_FEATURES.md](../../../../docs/MODULAR_FEATURES.md).
+## Env
+
+- `NEXT_PUBLIC_USE_MOCK_USERS=true` — in-memory list (no silent fallback when unset)
+
+## Structure
+
+Follows the Groups module layout: `dto/`, `types/`, `service/api/`, `service/mappers/`, `service/queries/`, `pages/`, `components/`.
+
+## When NestJS is ready
+
+1. Implement `GET /api/admin/users/` matching [`user.endpoints.ts`](service/api/user.endpoints.ts).
+2. Unset `NEXT_PUBLIC_USE_MOCK_USERS`.
+3. Extend with create/edit following [Groups](../groups/README.md).

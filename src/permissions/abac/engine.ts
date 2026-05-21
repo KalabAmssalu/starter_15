@@ -653,19 +653,22 @@ export class PolicyEngine {
 	): string {
 		// Use stable, non-sensitive attributes only
 		// Optimized: Single template literal (faster than concatenation)
-		return `${policyId}:${context.user?.id || ""}:${context.resource?.type || ""}:${context.resource?.id || ""}:${context.action || ""}`;
+		const roles = context.user?.roles?.join(",") ?? "";
+		const resourceName =
+			(context.resource?.attributes?.name as string | undefined) ?? "";
+		return `${policyId}:${context.user?.id || ""}:${roles}:${context.resource?.type || ""}:${resourceName}:${context.action || ""}`;
 	}
 
 	// Generate memo key for condition memoization
 	private static getConditionMemoKey(
 		condition: Condition,
-		_context: AttributeContext
+		context: AttributeContext
 	): string {
-		// Simplified key for memoization (not full context)
+		const scope = `${context.user?.id || ""}:${context.user?.roles?.join(",") || ""}:${(context.resource?.attributes?.name as string) || ""}`;
 		if (condition.type === "attribute") {
-			return `attr:${condition.attribute}:${condition.operator}:${JSON.stringify(condition.value)}`;
+			return `attr:${scope}:${condition.attribute}:${condition.operator}:${JSON.stringify(condition.value)}`;
 		}
-		return `cond:${condition.type}:${JSON.stringify(condition).slice(0, 100)}`;
+		return `cond:${scope}:${condition.type}:${JSON.stringify(condition).slice(0, 100)}`;
 	}
 
 	private static validateContext(context: AttributeContext): void {
@@ -735,12 +738,12 @@ export class PolicyEngine {
 	}
 
 	static clearCache(): void {
-		this.policyCache.clear();
+		// Do not clear resourceActionIndex — it shares reference with policyCache
 		this.conditionCache.clear();
 		this.compiledPathsCache.clear();
 		this.conditionMemoCache.clear();
 		if (this.debugMode) {
-			logger.info("Policy cache cleared");
+			logger.info("Policy evaluation caches cleared");
 		}
 	}
 

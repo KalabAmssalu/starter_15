@@ -110,6 +110,9 @@ export function toCacheRow(model: GroupModel) {
 	return { ...model, cachedAt: new Date().toISOString() };
 }
 
-export function fromCacheRow(row: GroupModel): GroupModel {
-	return row;
+export function fromCacheRow(
+	row: GroupModel & { deletedAt?: string | null; cachedAt?: string }
+): GroupModel {
+	const { deletedAt: _d, cachedAt: _c, ...model } = row;
+	return model;
 }

@@ -11,13 +11,15 @@ import { toGroupModel, toGroupModelList } from "../mappers/group.mapper";
 import { groupEndpoints } from "./group.endpoints";
 import { MOCK_GROUPS } from "./group.mock";
 
-const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK_GROUPS === "true";
+function isMockDataEnabled(): boolean {
+	return process.env.NEXT_PUBLIC_USE_MOCK_GROUPS === "true";
+}
 
 async function withMockFallback<T>(
 	remote: () => Promise<T>,
 	fallback: () => T
 ): Promise<T> {
-	if (USE_MOCK) return fallback();
+	if (isMockDataEnabled()) return fallback();
 	return remote();
 }
 

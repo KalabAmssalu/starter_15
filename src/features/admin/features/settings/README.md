@@ -1,5 +1,13 @@
-# Settings module (placeholder)
+# Settings module
 
-Thin placeholder for application settings. Copy structure from [Groups](../groups/README.md) when implementing.
+List-only admin module with mock data until NestJS settings endpoints exist.
 
-See [docs/MODULAR_FEATURES.md](../../../../docs/MODULAR_FEATURES.md).
+## Env
+
+- `NEXT_PUBLIC_USE_MOCK_SETTINGS=true` — in-memory list (no silent fallback when unset)
+
+## When NestJS is ready
+
+1. Implement `GET /api/admin/settings/`.
+2. Unset `NEXT_PUBLIC_USE_MOCK_SETTINGS`.
+3. Extend with edit flows following [Groups](../groups/README.md).

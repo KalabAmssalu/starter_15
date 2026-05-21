@@ -80,12 +80,58 @@
 			"sync": "ማመሳሰል",
 			"actions": "ድርጊቶች",
 			"view": "ይመልከቱ",
+			"edit": "አርትዕ",
 			"delete": "ሰርዝ"
 		},
 		"createPage": {
 			"title": "ቡድን ፍጠር",
 			"submit": "ቡድን ፍጠር",
 			"success": "ቡድን ተፈጥሯል"
+		},
+		"editPage": {
+			"title": "ቡድን አርትዕ",
+			"submit": "ለውጦችን አስቀምጥ",
+			"success": "ቡድን ተዘምኗል",
+			"notFound": "ቡድን አልተገኘም",
+			"backToList": "ወደ ቡድኖች ተመለስ"
+		}
+	},
+	"Users": {
+		"title": "ተጠቃሚዎች",
+		"subtitle": "የመለያ ማውጫ",
+		"refreshing": "(በማደስ ላይ…)",
+		"searchPlaceholder": "ተጠቃሚዎችን ፈልግ…",
+		"emptyList": "ምንም ተጠቃሚ አልተገኘም።",
+		"table": {
+			"name": "ስም",
+			"email": "ኢሜይል",
+			"roles": "ሚናዎች",
+			"status": "ሁኔታ",
+			"active": "ንቁ",
+			"inactive": "እንቅስቃሴ የለውም"
+		}
+	},
+	"Roles": {
+		"title": "ሚናዎች",
+		"subtitle": "የሚና ትርጉሞች",
+		"refreshing": "(በማደስ ላይ…)",
+		"searchPlaceholder": "ሚናዎችን ፈልግ…",
+		"emptyList": "ምንም ሚና አልተገኘም።",
+		"table": {
+			"name": "ስም",
+			"permissions": "ፈቃዶች"
+		}
+	},
+	"Settings": {
+		"title": "ቅንብሮች",
+		"subtitle": "የመተግበሪያ ውቅር",
+		"refreshing": "(በማደስ ላይ…)",
+		"searchPlaceholder": "ቅንብሮችን ፈልግ…",
+		"emptyList": "ምንም ቅንብር አልተገኘም።",
+		"table": {
+			"key": "ቁልፍ",
+			"value": "ዋጋ",
+			"category": "ምድብ"
 		}
 	}
 }

@@ -15,9 +15,9 @@ Reference implementation of the modular feature standard (`src/features/<domain>
 
 ### Read (current)
 
-1. `group.api.list()` fetches DTOs (mock fallback in dev).
+1. `group.api.list()` fetches DTOs from the API, or mock data when `NEXT_PUBLIC_USE_MOCK_GROUPS=true` (no silent fallback when unset).
 2. `group.mapper` validates/maps to `GroupModel`.
-3. UI reads via `useGroupsList()` / `useGroup(groupId)`.
+3. UI reads via `useGroupsList()` / `useGroup(groupId)` (Dexie live query when offline layer is enabled).
 
 ### Read (when Dexie is added)
 
@@ -42,6 +42,7 @@ Reference implementation of the modular feature standard (`src/features/<domain>
 - `/[locale]/admin/groups` — list
 - `/[locale]/admin/groups/create` — create
 - `/[locale]/admin/groups/[groupId]` — detail (ID-driven, not row pass-through)
+- `/[locale]/admin/groups/[groupId]/edit` — edit
 
 ## Env
 
@@ -53,8 +54,11 @@ Reference implementation of the modular feature standard (`src/features/<domain>
 pnpm test -- group
 ```
 
-## Next steps (offline)
+## API contract
 
-- [ ] Dexie table + `fromCache` / `toCache` in mapper
-- [ ] Sync queue in `commands/`
-- [ ] Row-level retry in UI for `syncStatus: failed`
+See [`docs/api-contracts/identity-groups.md`](../../../../docs/api-contracts/identity-groups.md).
+
+## Offline (Dexie)
+
+- IndexedDB cache + sync queue under `offline/` and `src/lib/offline/`
+- Commands write optimistically; sync worker calls `group.api` when online

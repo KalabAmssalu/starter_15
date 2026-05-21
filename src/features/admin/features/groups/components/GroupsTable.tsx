@@ -15,6 +15,7 @@ import { Link } from "@/i18n/navigation";
 import { usePermissions } from "@/providers/permission-provider";
 
 import type { GroupModel } from "../types/group.types";
+import { GroupEditButton } from "./GroupEditButton";
 import { GroupSyncBadge } from "./GroupSyncBadge";
 import { GroupsEmptyState } from "./GroupsEmptyState";
 
@@ -70,6 +71,7 @@ export function GroupsTable({
 									{t("table.view")}
 								</Link>
 							</Button>
+							<GroupEditButton groupId={group.id} />
 							{canDelete ? (
 								<Button
 									variant="destructive"

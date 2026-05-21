@@ -74,15 +74,27 @@ Set `NEXT_PUBLIC_USE_MOCK_GROUPS=true` to use in-memory group data. When unset, 
 
 [`src/permissions`](../src/permissions) evaluates policies client-side for **UI gating only** (hide nav, buttons). NestJS must enforce authorization on every API route.
 
-Policies for admin components live in [`admin-components.json`](../src/permissions/abac/policies/admin-components.json). Component names include `groups-list`, `groups-create`, `groups-delete`, `users-list`, etc.
+Policies for admin components live in [`admin-components.json`](../src/permissions/abac/policies/admin-components.json). Each policy matches `resource.attributes.name` to a component id and `user.roles`.
+
+| Component       | Action | Admin | Manager |
+| --------------- | ------ | ----- | ------- |
+| `groups-list`   | view   | yes   | yes     |
+| `groups-create` | view   | yes   | no      |
+| `groups-edit`   | view   | yes   | no      |
+| `groups-delete` | delete | yes   | no      |
+| `users-list`    | view   | yes   | yes     |
+| `roles-list`    | view   | yes   | yes     |
+| `settings-view` | view   | yes   | yes     |
+
+Dev overrides: `NEXT_PUBLIC_DEV_ADMIN=true` (admin role), `NEXT_PUBLIC_DEV_MANAGER=true` (manager role, list-only).
 
 ## Caching strategy
 
-| Area               | Strategy                                       |
-| ------------------ | ---------------------------------------------- |
-| Locale marketing   | Static where possible (`generateStaticParams`) |
-| Admin shell        | `force-dynamic` (session cookies)              |
-| Groups list/detail | Client TanStack Query (`staleTime: 60s`)       |
+| Area               | Strategy                                                 |
+| ------------------ | -------------------------------------------------------- |
+| Locale marketing   | Static where possible (`generateStaticParams`)           |
+| Admin shell        | `force-dynamic` (session cookies)                        |
+| Groups list/detail | Dexie live query + TanStack hydration (`staleTime: 60s`) |
 
 ## Package manager
 
@@ -94,7 +106,25 @@ Local Docker under [`infra/`](../infra/README.md): host `pnpm build:docker` (Tur
 
 ## Production checklist
 
+### Frontend (this repo)
+
 - Set `NEXT_PUBLIC_API_URL` to your NestJS production domain
 - Set `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_URL` to your Next.js frontend domain
-- Configure CORS and trusted origins on the NestJS backend for the frontend origin
-- Optional: `NEXT_PUBLIC_SENTRY_DSN` for error reporting (wire in [`error-reporting.ts`](../src/lib/error-reporting.ts))
+- Unset all `NEXT_PUBLIC_USE_MOCK_*` flags
+- Set `NEXT_PUBLIC_SENTRY_DSN` and verify [`sentry.client.config.ts`](../sentry.client.config.ts) loads in production
+- Optional analytics: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID`
+- Run `pnpm test-all` before deploy
+
+### NestJS backend (external)
+
+- Implement REST contracts in [`docs/api-contracts/`](./api-contracts/)
+- CORS: allow frontend origin with `credentials: true` (see [`api-contracts/README.md`](./api-contracts/README.md))
+- Better Auth trusted origins and cookie domain aligned with frontend URL
+- Enforce authorization on every API route (client ABAC is UI-only)
+
+### Backend cutover
+
+1. Deploy NestJS with identity-groups (and users/roles/settings when ready).
+2. Point `NEXT_PUBLIC_API_URL` at production API.
+3. Remove mock env vars from `.env`.
+4. Smoke-test admin: groups list → create → edit → delete. See [`identity-groups.md`](./api-contracts/identity-groups.md).

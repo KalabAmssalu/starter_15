@@ -1,9 +1,31 @@
 import type { GroupCreateDto, GroupUpdateDto } from "../../dto/group.dto";
 import type {
 	CreateGroupCommand,
+	GroupModel,
 	UpdateGroupCommand,
 } from "../../types/group.types";
+import type { GroupBusinessValues } from "../../validation/group-business.schema";
 import type { GroupFormValues } from "../../validation/group-form.schema";
+
+export function groupModelToFormValues(model: GroupModel): GroupBusinessValues {
+	return {
+		name: model.name,
+		description: model.description,
+		membershipMode: model.membershipMode,
+		members: model.members.map((m) => ({
+			externalId: m.externalId,
+			displayName: m.displayName,
+			role: m.role,
+		})),
+		characteristics: model.characteristics.map((c) => ({
+			key: c.key,
+			operator: c.operator,
+			value: c.value,
+		})),
+		periodStart: model.periodStart,
+		periodEnd: model.periodEnd,
+	};
+}
 
 export function formValuesToCreateCommand(
 	values: GroupFormValues
@@ -24,6 +46,16 @@ export function formValuesToCreateCommand(
 		})),
 		periodStart: values.periodStart ?? null,
 		periodEnd: values.periodEnd ?? null,
+	};
+}
+
+export function formValuesToUpdateCommand(
+	id: string,
+	values: GroupFormValues
+): UpdateGroupCommand {
+	return {
+		id,
+		...formValuesToCreateCommand(values),
 	};
 }
 

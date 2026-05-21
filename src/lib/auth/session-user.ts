@@ -21,6 +21,14 @@ export function resolveAbacUser(
 		};
 	}
 
+	if (process.env.NEXT_PUBLIC_DEV_MANAGER === "true") {
+		return {
+			id: user.id,
+			roles: ["manager"],
+			attributes: {},
+		};
+	}
+
 	const roles: string[] = [];
 	if (Array.isArray(user.roles)) {
 		roles.push(...user.roles.map(String));

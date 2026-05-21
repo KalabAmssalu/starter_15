@@ -82,12 +82,58 @@
 			"sync": "Sync",
 			"actions": "Actions",
 			"view": "View",
+			"edit": "Edit",
 			"delete": "Delete"
 		},
 		"createPage": {
 			"title": "Create group",
 			"submit": "Create group",
 			"success": "Group created"
+		},
+		"editPage": {
+			"title": "Edit group",
+			"submit": "Save changes",
+			"success": "Group updated",
+			"notFound": "Group not found",
+			"backToList": "Back to groups"
+		}
+	},
+	"Users": {
+		"title": "Users",
+		"subtitle": "Account directory",
+		"refreshing": "(refreshing…)",
+		"searchPlaceholder": "Search users…",
+		"emptyList": "No users found.",
+		"table": {
+			"name": "Name",
+			"email": "Email",
+			"roles": "Roles",
+			"status": "Status",
+			"active": "Active",
+			"inactive": "Inactive"
+		}
+	},
+	"Roles": {
+		"title": "Roles",
+		"subtitle": "Role definitions",
+		"refreshing": "(refreshing…)",
+		"searchPlaceholder": "Search roles…",
+		"emptyList": "No roles found.",
+		"table": {
+			"name": "Name",
+			"permissions": "Permissions"
+		}
+	},
+	"Settings": {
+		"title": "Settings",
+		"subtitle": "Application configuration",
+		"refreshing": "(refreshing…)",
+		"searchPlaceholder": "Search settings…",
+		"emptyList": "No settings found.",
+		"table": {
+			"key": "Key",
+			"value": "Value",
+			"category": "Category"
 		}
 	}
 }
