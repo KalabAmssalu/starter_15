@@ -2,6 +2,7 @@ import { PolicyEngine } from "@/permissions/abac/engine";
 import type { AttributeContext } from "@/permissions/abac/types";
 
 function componentContext(
+	userId: string,
 	userRoles: string[],
 	componentName: string,
 	action: "view" | "delete" = "view"
@@ -9,7 +10,7 @@ function componentContext(
 	return {
 		action,
 		user: {
-			id: "user-1",
+			id: userId,
 			roles: userRoles,
 			attributes: {},
 		},
@@ -26,17 +27,18 @@ function componentContext(
 describe("ABAC admin components", () => {
 	beforeEach(() => {
 		PolicyEngine.clearCache();
+		PolicyEngine.initialize();
 	});
 
 	it("admin can view groups-create and delete groups-delete", () => {
 		expect(
 			PolicyEngine.evaluate(
-				componentContext(["admin"], "groups-create", "view")
+				componentContext("admin-user", ["admin"], "groups-create", "view")
 			)
 		).toBe(true);
 		expect(
 			PolicyEngine.evaluate(
-				componentContext(["admin"], "groups-delete", "delete")
+				componentContext("admin-user", ["admin"], "groups-delete", "delete")
 			)
 		).toBe(true);
 	});
@@ -44,17 +46,17 @@ describe("ABAC admin components", () => {
 	it("manager can view groups-list but not groups-create or groups-delete", () => {
 		expect(
 			PolicyEngine.evaluate(
-				componentContext(["manager"], "groups-list", "view")
+				componentContext("manager-user", ["manager"], "groups-list", "view")
 			)
 		).toBe(true);
 		expect(
 			PolicyEngine.evaluate(
-				componentContext(["manager"], "groups-create", "view")
+				componentContext("manager-user", ["manager"], "groups-create", "view")
 			)
 		).toBe(false);
 		expect(
 			PolicyEngine.evaluate(
-				componentContext(["manager"], "groups-delete", "delete")
+				componentContext("manager-user", ["manager"], "groups-delete", "delete")
 			)
 		).toBe(false);
 	});
@@ -62,7 +64,7 @@ describe("ABAC admin components", () => {
 	it("manager can view groups-edit denied", () => {
 		expect(
 			PolicyEngine.evaluate(
-				componentContext(["manager"], "groups-edit", "view")
+				componentContext("manager-user", ["manager"], "groups-edit", "view")
 			)
 		).toBe(false);
 	});

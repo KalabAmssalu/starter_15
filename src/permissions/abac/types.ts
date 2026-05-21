@@ -109,7 +109,7 @@ export const policySchema = z.object({
 	description: z.string().optional(),
 	priority: z.number().int().positive(),
 	target: z.object({
-		roles: z.array(z.string()).optional().default([]),
+		roles: z.array(z.string()).optional(),
 		resources: z.array(z.string()).nonempty(),
 		actions: z.array(z.string()).nonempty(),
 	}),

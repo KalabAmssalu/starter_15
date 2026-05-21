@@ -1,16 +1,24 @@
-import { settingApi } from "../service/api/setting.api";
+import { apiClient } from "@/lib/api/client";
+
 import { MOCK_SETTINGS } from "../service/api/setting.mock";
 
-describe("settingApi.list", () => {
-	const originalEnv = process.env.NEXT_PUBLIC_USE_MOCK_SETTINGS;
+jest.mock("@/lib/api/client", () => ({
+	apiClient: jest.fn(),
+}));
 
-	afterEach(() => {
-		process.env.NEXT_PUBLIC_USE_MOCK_SETTINGS = originalEnv;
+const mockApiClient = jest.mocked(apiClient);
+
+describe("settingApi.list", () => {
+	beforeEach(() => {
+		jest.clearAllMocks();
+		process.env.NEXT_PUBLIC_USE_MOCK_SETTINGS = "true";
 	});
 
 	it("returns mock settings when mock flag is set", async () => {
-		process.env.NEXT_PUBLIC_USE_MOCK_SETTINGS = "true";
+		const { settingApi } = await import("../service/api/setting.api");
 		const settings = await settingApi.list();
+
+		expect(mockApiClient).not.toHaveBeenCalled();
 		expect(settings.length).toBe(MOCK_SETTINGS.length);
 	});
 });

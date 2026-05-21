@@ -1,16 +1,25 @@
-import { roleApi } from "../service/api/role.api";
+import { apiClient } from "@/lib/api/client";
+
 import { MOCK_ROLES } from "../service/api/role.mock";
 
-describe("roleApi.list", () => {
-	const originalEnv = process.env.NEXT_PUBLIC_USE_MOCK_ROLES;
+jest.mock("@/lib/api/client", () => ({
+	apiClient: jest.fn(),
+}));
 
-	afterEach(() => {
-		process.env.NEXT_PUBLIC_USE_MOCK_ROLES = originalEnv;
+const mockApiClient = jest.mocked(apiClient);
+
+describe("roleApi.list", () => {
+	beforeEach(() => {
+		jest.clearAllMocks();
+		process.env.NEXT_PUBLIC_USE_MOCK_ROLES = "true";
 	});
 
 	it("returns mock roles when mock flag is set", async () => {
-		process.env.NEXT_PUBLIC_USE_MOCK_ROLES = "true";
+		const { roleApi } = await import("../service/api/role.api");
 		const roles = await roleApi.list();
+
+		expect(mockApiClient).not.toHaveBeenCalled();
 		expect(roles.length).toBe(MOCK_ROLES.length);
+		expect(roles[0]?.name).toBe(MOCK_ROLES[0]?.name);
 	});
 });

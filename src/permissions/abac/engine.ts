@@ -295,12 +295,12 @@ export class PolicyEngine {
 
 			// Fast path: If no role-based policies match, still check policies without role restrictions
 			// Policies without role restrictions apply to all users
-			policies = policies.filter(
-				(p) =>
-					!p.target.roles ||
-					p.target.roles.length === 0 ||
-					rolePolicyIds.has(p.id)
-			);
+			policies = policies.filter((p) => {
+				const roleTargets = p.target.roles;
+				const hasRoleTarget =
+					Array.isArray(roleTargets) && roleTargets.length > 0;
+				return !hasRoleTarget || rolePolicyIds.has(p.id);
+			});
 		}
 
 		return policies;
