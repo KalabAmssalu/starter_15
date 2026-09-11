@@ -21,7 +21,9 @@ describe("resolveAbacUser", () => {
 		expect(user?.roles).toEqual(expect.arrayContaining(["editor", "admin"]));
 	});
 
-	it("grants admin when NEXT_PUBLIC_DEV_ADMIN is true", () => {
+	it("grants admin when NEXT_PUBLIC_DEV_ADMIN is true outside production", () => {
+		// Jest runs with NODE_ENV=test; production elimination is verified via
+		// a production next build + bundle grep (see plan verification step).
 		process.env.NEXT_PUBLIC_DEV_ADMIN = "true";
 		const user = resolveAbacUser({ id: "1", role: "viewer" });
 		expect(user?.roles).toEqual(["admin"]);

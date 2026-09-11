@@ -31,9 +31,7 @@ export default defineConfig({
 	webServer: process.env.PLAYWRIGHT_SKIP_WEBSERVER
 		? undefined
 		: {
-				command: process.env.CI
-					? "pnpm start"
-					: `pnpm exec next dev --turbopack -p ${port}`,
+				command: `pnpm exec next dev --turbopack -p ${port}`,
 				url: webServerReadyUrl,
 				reuseExistingServer:
 					!process.env.CI && !process.env.PLAYWRIGHT_FORCE_WEBSERVER,

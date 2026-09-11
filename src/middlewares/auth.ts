@@ -33,6 +33,7 @@ export async function isAuthenticated(request: NextRequest): Promise<boolean> {
 			headers: {
 				cookie: request.headers.get("cookie") ?? "",
 			},
+			cache: "no-store",
 			signal: AbortSignal.timeout(SESSION_FETCH_TIMEOUT_MS),
 		});
 

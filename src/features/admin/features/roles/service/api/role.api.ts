@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api/client";
+import { isDevFlagEnabled } from "@/lib/env-flags";
 
 import type { ApiRoleDto, ApiRoleListResponseDto } from "../../dto/role.dto";
 import type { RoleModel } from "../../types/role.types";
@@ -7,7 +8,7 @@ import { roleEndpoints } from "./role.endpoints";
 import { MOCK_ROLES } from "./role.mock";
 
 function isMockDataEnabled(): boolean {
-	return process.env.NEXT_PUBLIC_USE_MOCK_ROLES === "true";
+	return isDevFlagEnabled(process.env.NEXT_PUBLIC_USE_MOCK_ROLES);
 }
 
 async function withMockFallback<T>(

@@ -1,38 +1,46 @@
 {
 	"policies": [
 		{
-			"name": "AdminDashboardAccess",
+			"id": "component:admin-dashboard:admin",
+			"description": "Admins can view the admin dashboard shell",
 			"effect": "allow",
+			"priority": 10,
 			"target": {
-				"resourceType": "component",
-				"resourceName": "admin-dashboard",
-				"action": "view"
+				"resources": ["component"],
+				"actions": ["view"]
 			},
 			"conditions": {
-				"type": "role",
-				"value": "admin"
-			}
-		},
-		{
-			"name": "AdminApiAccess",
-			"effect": "allow",
-			"target": {
-				"resourceType": "api",
-				"pathPattern": "/api/admin/*"
-			},
-			"conditions": {
-				"type": "and",
-				"rules": [
+				"type": "allOf",
+				"conditions": [
 					{
-						"type": "role",
-						"value": "admin"
+						"type": "attribute",
+						"attribute": "user.roles",
+						"operator": "overlaps",
+						"value": ["admin"]
 					},
 					{
 						"type": "attribute",
-						"field": "department",
-						"value": "IT"
+						"attribute": "resource.attributes.name",
+						"operator": "equals",
+						"value": "admin-dashboard"
 					}
 				]
+			}
+		},
+		{
+			"id": "api:admin:admin",
+			"description": "Admins can call admin API resources (UI gating only; Nest must enforce)",
+			"effect": "allow",
+			"priority": 10,
+			"target": {
+				"resources": ["api"],
+				"actions": ["get", "post", "put", "patch", "delete"]
+			},
+			"conditions": {
+				"type": "attribute",
+				"attribute": "user.roles",
+				"operator": "overlaps",
+				"value": ["admin"]
 			}
 		}
 	]

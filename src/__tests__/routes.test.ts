@@ -16,6 +16,13 @@ describe("routes", () => {
 		expect(isPublicPath("/en/dashboard")).toBe(false);
 	});
 
+	it("does not treat substring matches as public auth paths", () => {
+		expect(isPublicPath("/en/admin/auth/login")).toBe(false);
+		expect(isPublicPath("/en/settings/auth/login-history")).toBe(false);
+		expect(isPublicPath("/en/auth/login")).toBe(true);
+		expect(isPublicPath("/en/auth/login/extra")).toBe(true);
+	});
+
 	it("detects admin paths", () => {
 		expect(isAdminPath("/en/admin/groups")).toBe(true);
 		expect(isAdminPath("/en/admin")).toBe(true);

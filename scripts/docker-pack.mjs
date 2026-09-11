@@ -1,4 +1,4 @@
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -24,8 +24,7 @@ const args = [
 ];
 
 console.log(`[docker:pack] docker ${args.join(" ")}`);
-execSync(`docker ${args.map((a) => `"${a}"`).join(" ")}`, {
+execFileSync("docker", args, {
 	stdio: "inherit",
 	cwd: root,
-	shell: true,
 });

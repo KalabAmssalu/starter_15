@@ -13,6 +13,8 @@ node_modules.old.*
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/
@@ -20,6 +22,11 @@ node_modules.old.*
 
 # production
 /build
+
+# local databases (Better Auth / SQLite)
+*.db
+*.db-journal
+dev.db
 
 # misc
 .DS_Store
@@ -44,4 +51,3 @@ next-env.d.ts
 .qodo
 
 backups/
-

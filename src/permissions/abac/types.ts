@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import adminComponentPolicies from "./policies/admin-components.json";
+import componentAccessPolicy from "./policies/component-access.json";
 import documentAccessPolicy from "./policies/document-access.json";
 
 // 1. Enhanced Type Definitions
@@ -131,4 +132,5 @@ function parsePolicyFile(raw: unknown): Policy[] {
 export const parsedPolicies = [
 	...parsePolicyFile(documentAccessPolicy),
 	...parsePolicyFile(adminComponentPolicies),
+	...parsePolicyFile(componentAccessPolicy),
 ];

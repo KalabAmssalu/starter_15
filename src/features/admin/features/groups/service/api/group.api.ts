@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api/client";
+import { isDevFlagEnabled } from "@/lib/env-flags";
 
 import type {
 	ApiGroupListResponseDto,
@@ -12,7 +13,7 @@ import { groupEndpoints } from "./group.endpoints";
 import { MOCK_GROUPS } from "./group.mock";
 
 function isMockDataEnabled(): boolean {
-	return process.env.NEXT_PUBLIC_USE_MOCK_GROUPS === "true";
+	return isDevFlagEnabled(process.env.NEXT_PUBLIC_USE_MOCK_GROUPS);
 }
 
 async function withMockFallback<T>(

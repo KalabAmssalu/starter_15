@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api/client";
+import { isDevFlagEnabled } from "@/lib/env-flags";
 
 import type { ApiUserDto, ApiUserListResponseDto } from "../../dto/user.dto";
 import type { UserModel } from "../../types/user.types";
@@ -7,7 +8,7 @@ import { userEndpoints } from "./user.endpoints";
 import { MOCK_USERS } from "./user.mock";
 
 function isMockDataEnabled(): boolean {
-	return process.env.NEXT_PUBLIC_USE_MOCK_USERS === "true";
+	return isDevFlagEnabled(process.env.NEXT_PUBLIC_USE_MOCK_USERS);
 }
 
 async function withMockFallback<T>(

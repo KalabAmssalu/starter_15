@@ -11,7 +11,7 @@ class Logger {
 	private options: LoggerOptions = {
 		level: process.env.NODE_ENV === "development" ? "debug" : "info",
 		enableConsole: true,
-		enableStorage: true,
+		enableStorage: process.env.NODE_ENV !== "production",
 		maxStorageSize: 1000,
 	};
 

@@ -7,6 +7,8 @@ const required = [
 	"typescript/package.json",
 	"picocolors/package.json",
 	"prettier/package.json",
+	"dexie/package.json",
+	"fake-indexeddb/package.json",
 ];
 
 const missing = required.filter(

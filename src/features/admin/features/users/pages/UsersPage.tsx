@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { captureException } from "@/lib/error-reporting";
 
 import { UsersTable } from "../components/UsersTable";
 import { useUsersList } from "../service/queries/user.query";
@@ -15,6 +16,12 @@ export function UsersPage() {
 	const { users, isInitialLoading, isRefreshing, isEmpty, error } =
 		useUsersList();
 	const [search, setSearch] = useState("");
+
+	useEffect(() => {
+		if (error) {
+			captureException(error, { page: "users" });
+		}
+	}, [error]);
 
 	const filtered = useMemo(() => {
 		const q = search.trim().toLowerCase();
@@ -37,7 +44,9 @@ export function UsersPage() {
 	if (error) {
 		return (
 			<div className="container py-8">
-				<p className="text-sm text-destructive">{error.message}</p>
+				<p className="text-sm text-destructive">
+					Unable to load users. Please try again.
+				</p>
 			</div>
 		);
 	}

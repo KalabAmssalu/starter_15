@@ -37,8 +37,12 @@ export function isPublicPath(pathname: string): boolean {
 		return true;
 	}
 
+	const withoutLocale = stripLocalePrefix(pathname);
 	const publicSegments = Object.values(AUTH_PATHS);
-	return publicSegments.some((segment) => pathname.includes(segment));
+	return publicSegments.some(
+		(segment) =>
+			withoutLocale === segment || withoutLocale.startsWith(`${segment}/`)
+	);
 }
 
 export function isProtectedPath(pathname: string): boolean {

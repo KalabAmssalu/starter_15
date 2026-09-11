@@ -1,6 +1,6 @@
 {
 	"id": "document:read",
-	"description": "Allow read access to documents if user is owner or in the same department",
+	"description": "Allow read access to documents if user is owner or in an editor/admin role during business hours",
 	"effect": "allow",
 	"priority": 1,
 	"target": {
@@ -12,8 +12,8 @@
 		"conditions": [
 			{
 				"type": "attribute",
-				"attribute": "user.role",
-				"operator": "in",
+				"attribute": "user.roles",
+				"operator": "overlaps",
 				"value": ["editor", "admin"]
 			},
 			{

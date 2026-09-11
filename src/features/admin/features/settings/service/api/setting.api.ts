@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api/client";
+import { isDevFlagEnabled } from "@/lib/env-flags";
 
 import type {
 	ApiSettingDto,
@@ -10,7 +11,7 @@ import { settingEndpoints } from "./setting.endpoints";
 import { MOCK_SETTINGS } from "./setting.mock";
 
 function isMockDataEnabled(): boolean {
-	return process.env.NEXT_PUBLIC_USE_MOCK_SETTINGS === "true";
+	return isDevFlagEnabled(process.env.NEXT_PUBLIC_USE_MOCK_SETTINGS);
 }
 
 async function withMockFallback<T>(

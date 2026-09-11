@@ -9,6 +9,21 @@ const withBundleAnalyzer =
 			require("@next/bundle-analyzer")({ enabled: true })
 		: (config: NextConfig) => config;
 
+/** Report-Only until inline styles (Next/shadcn chart) are fully CSP-compatible. */
+const contentSecurityPolicyReportOnly = [
+	"default-src 'self'",
+	"base-uri 'self'",
+	"frame-ancestors 'none'",
+	"object-src 'none'",
+	"form-action 'self'",
+	"img-src 'self' data: blob: https:",
+	"font-src 'self' data:",
+	"style-src 'self' 'unsafe-inline'",
+	"script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+	"connect-src 'self' https: http://localhost:* ws://localhost:* wss://localhost:*",
+	"worker-src 'self' blob:",
+].join("; ");
+
 const nextConfig: NextConfig = {
 	output: "standalone",
 	poweredByHeader: false,
@@ -49,6 +64,20 @@ const nextConfig: NextConfig = {
 					{
 						key: "Referrer-Policy",
 						value: "strict-origin-when-cross-origin",
+					},
+					{ key: "X-DNS-Prefetch-Control", value: "off" },
+					{
+						key: "Permissions-Policy",
+						value:
+							"camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+					},
+					{
+						key: "Strict-Transport-Security",
+						value: "max-age=63072000; includeSubDomains; preload",
+					},
+					{
+						key: "Content-Security-Policy-Report-Only",
+						value: contentSecurityPolicyReportOnly,
 					},
 				],
 			},

@@ -12,7 +12,7 @@ help:
 	@echo "  make up       start container"
 	@echo "  make down     stop container"
 	@echo "  make logs     follow logs"
-	@echo "  make health   curl /api/health"
+	@echo "  make health   curl /"
 
 pack:
 	cd $(ROOT_DIR) && pnpm build:docker
@@ -28,7 +28,7 @@ logs:
 	$(COMPOSE) logs -f app
 
 health:
-	@curl -sf http://localhost:3000/api/health && echo " OK" || echo " FAILED"
+	@curl -sf http://localhost:3000/ && echo " OK" || echo " FAILED"
 
 clean:
 	$(COMPOSE) down --rmi local 2>/dev/null || true

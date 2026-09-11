@@ -427,12 +427,34 @@ export class PolicyEngine {
 		expectedValue: unknown,
 		context: AttributeContext
 	): boolean {
-		// Use compiled path resolver
 		const compiled = this.getCompiledPath(attributePath);
 		const actualValue = compiled.resolver(context);
+		const resolvedExpected = this.resolveTemplateValue(expectedValue, context);
 
-		// Fast path for common operators
-		return this.applyOperatorFast(operator, actualValue, expectedValue);
+		return this.applyOperatorFast(operator, actualValue, resolvedExpected);
+	}
+
+	/** Resolves `{{user.id}}`-style templates in policy condition values. */
+	private static resolveTemplateValue(
+		value: unknown,
+		context: AttributeContext
+	): unknown {
+		if (typeof value === "string") {
+			const match = value.match(/^\{\{(\w+(?:\.\w+)*)\}\}$/);
+			if (match?.[1]) {
+				return this.getAttributeValue(match[1], context);
+			}
+			return value.replace(/\{\{(\w+(?:\.\w+)*)\}\}/g, (_, path: string) => {
+				const resolved = this.getAttributeValue(path, context);
+				return resolved == null ? "" : String(resolved);
+			});
+		}
+
+		if (Array.isArray(value)) {
+			return value.map((item) => this.resolveTemplateValue(item, context));
+		}
+
+		return value;
 	}
 
 	// Legacy method

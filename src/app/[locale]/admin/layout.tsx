@@ -1,8 +1,5 @@
-import { redirect } from "next/navigation";
-
 import { AdminShell } from "@/components/admin/AdminShell";
-import { getServerSession } from "@/lib/auth/server-session";
-import { getLoginPath } from "@/lib/routes";
+import { requireRole } from "@/lib/auth/server-session";
 
 /** Admin routes require auth and client data — skip static prerender at build. */
 export const dynamic = "force-dynamic";
@@ -15,11 +12,7 @@ export default async function AdminLayout({
 	params: Promise<{ locale: string }>;
 }) {
 	const { locale } = await params;
-	const session = await getServerSession();
-
-	if (!session) {
-		redirect(getLoginPath(locale));
-	}
+	await requireRole(["admin"], locale);
 
 	return <AdminShell>{children}</AdminShell>;
 }

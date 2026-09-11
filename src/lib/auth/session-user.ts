@@ -1,4 +1,5 @@
 import type { ServerSessionUser } from "@/lib/auth/server-session";
+import { isDevFlagEnabled } from "@/lib/env-flags";
 
 export type AbacUser = {
 	id: string;
@@ -13,7 +14,7 @@ export function resolveAbacUser(
 		return null;
 	}
 
-	if (process.env.NEXT_PUBLIC_DEV_ADMIN === "true") {
+	if (isDevFlagEnabled(process.env.NEXT_PUBLIC_DEV_ADMIN)) {
 		return {
 			id: user.id,
 			roles: ["admin"],
@@ -21,7 +22,7 @@ export function resolveAbacUser(
 		};
 	}
 
-	if (process.env.NEXT_PUBLIC_DEV_MANAGER === "true") {
+	if (isDevFlagEnabled(process.env.NEXT_PUBLIC_DEV_MANAGER)) {
 		return {
 			id: user.id,
 			roles: ["manager"],
