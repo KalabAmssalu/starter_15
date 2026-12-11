@@ -1,9 +1,5 @@
-// import girl2 from "../../public/images/girl.jpg";
-// import girl1 from "../../public/images/image.jpg";
-import colLogo from "../../public/images/Col_Logo.png";
-import logoIcon from "../../public/images/Icon_Only.png";
-
+/** Public asset paths under /public (string src for next/image). */
 export const IMAGES = Object.freeze({
-	colLogo: colLogo,
-	logoIcon: logoIcon,
+	colLogo: "/images/Col_Logo.png",
+	logoIcon: "/images/Icon_Only.png",
 });

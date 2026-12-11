@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { type z } from "zod";
 
 import { logger } from "@/lib/logger";
 
@@ -869,7 +869,7 @@ class PolicyValidationError extends Error {
 		message: string,
 		public readonly zodError: z.ZodError
 	) {
-		super(`${message}: ${zodError.errors.map((e) => e.message).join(", ")}`);
+		super(`${message}: ${zodError.issues.map((e) => e.message).join(", ")}`);
 		this.name = "PolicyValidationError";
 	}
 }
