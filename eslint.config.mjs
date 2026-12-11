@@ -18,9 +18,13 @@ const compat = new FlatCompat({
 const eslintConfig = [
 	{
 		ignores: [
-			"src/__tests__/**",
-			"src/features/**/tests/**",
 			"src/__mocks__/**",
+			".next/**",
+			"node_modules/**",
+			"coverage/**",
+			"playwright-report/**",
+			"test-results/**",
+			"next-env.d.ts",
 			"jest.config.js",
 			"jest.env.ts",
 			"jest.setup.ts",

@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "pnpm"
 
       - run: pnpm install --frozen-lockfile
@@ -37,8 +37,6 @@ jobs:
           NEXT_PUBLIC_URL: http://localhost:3000
           NEXT_PUBLIC_APP_URL: http://localhost:3000
           NEXT_PUBLIC_API_URL: http://localhost:3001
-          BETTER_AUTH_SECRET: ci-test-secret-must-be-at-least-32-chars
-          DATABASE_URL: file:./ci.db
 
   e2e:
     runs-on: ubuntu-latest
@@ -53,7 +51,7 @@ jobs:
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "pnpm"
 
       - run: pnpm install --frozen-lockfile

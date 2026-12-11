@@ -1,6 +1,18 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/common.sh"
+
 echo "Starting pre-push checks..."
 
-echo "Running build process..."
+pnpm run check-types || {
+  echo "TypeScript check failed. Fix errors and push again."
+  exit 1
+}
+
+pnpm run test || {
+  echo "Unit tests failed. Fix errors and push again."
+  exit 1
+}
+
 pnpm run build || {
   echo "Build failed. Fix errors and push again."
   exit 1
