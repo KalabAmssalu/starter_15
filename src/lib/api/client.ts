@@ -23,18 +23,25 @@ function buildUrl(path: string, params?: Record<string, string>) {
 	return url.toString();
 }
 
+const DEFAULT_TIMEOUT_MS = 10_000;
+
 export async function apiClient<T>(
 	path: string,
 	options: RequestOptions = {}
 ): Promise<T> {
 	const { params, ...init } = options;
+	const isFormData =
+		typeof FormData !== "undefined" && init.body instanceof FormData;
+	const headers = new Headers(init.headers);
+	if (!isFormData && !headers.has("Content-Type")) {
+		headers.set("Content-Type", "application/json");
+	}
+
 	const response = await fetch(buildUrl(path, params), {
 		...init,
-		headers: {
-			"Content-Type": "application/json",
-			...init.headers,
-		},
+		headers,
 		credentials: "include",
+		signal: init.signal ?? AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
 	});
 
 	if (!response.ok) {

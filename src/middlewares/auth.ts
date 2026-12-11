@@ -6,6 +6,7 @@ import {
 	getHomePath,
 	getLocaleFromPathname,
 	getLoginPath,
+	isProtectedPath,
 	resolveAuthRedirect,
 } from "@/lib/routes";
 
@@ -21,6 +22,11 @@ function hasE2eSession(request: NextRequest): boolean {
 		return false;
 	}
 	return request.cookies.get(E2E_SESSION_COOKIE)?.value === "1";
+}
+
+/** Session is only needed for protected routes and login (signed-in redirect). */
+function needsSessionCheck(pathname: string, loginPath: string): boolean {
+	return isProtectedPath(pathname) || pathname === loginPath;
 }
 
 export async function isAuthenticated(request: NextRequest): Promise<boolean> {
@@ -53,6 +59,10 @@ export async function handleAuth(
 	const locale = getLocaleFromPathname(pathname) ?? defaultLocale;
 	const loginPath = getLoginPath(locale);
 	const homePath = getHomePath(locale);
+
+	if (!needsSessionCheck(pathname, loginPath)) {
+		return null;
+	}
 
 	const authenticated = await isAuthenticated(request);
 	const redirectPath = resolveAuthRedirect({
