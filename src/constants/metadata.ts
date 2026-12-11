@@ -85,6 +85,10 @@ export const metadata: Metadata = {
 	},
 	generator: siteConfig.name,
 	manifest: `${siteConfig.url}/manifest.json`,
+	icons: {
+		icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+		apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+	},
 	other: {
 		"mobile-web-app-capable": "yes",
 		"apple-mobile-web-app-capable": "yes",
@@ -102,8 +106,8 @@ export const appInfo = {
 	author: siteConfig.author,
 	platforms: ["Web"],
 	minRequirements: {
-		node: ">=18.0.0",
-		npm: ">=8.0.0",
+		node: ">=22.0.0",
+		pnpm: ">=9.0.0",
 	},
 	features: Object.keys(siteConfig.features),
 	techStack: {

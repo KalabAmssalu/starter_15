@@ -1,10 +1,10 @@
 "use client";
 
-// <-- Explicit import for React
 import type { NextPage } from "next";
 import { usePathname, useRouter } from "next/navigation";
 import { useTransition } from "react";
 
+import "flag-icons/css/flag-icons.min.css";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";

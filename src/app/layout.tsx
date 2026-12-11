@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-import "flag-icons/css/flag-icons.min.css";
-
 import "./globals.css";
 
 export { metadata } from "@/constants/metadata";
