@@ -35,8 +35,8 @@ Do not store auth user in Zustand — use `authClient.useSession()`.
 
 1. `next-intl` middleware runs first (locale prefix / redirect).
 2. Locale **redirects** (307/308 without locale → with locale) return immediately.
-3. **Auth** runs on the same request: admin paths and non-public routes require a session from `{NEXT_PUBLIC_API_URL}/api/auth/get-session`.
-4. Unauthenticated users redirect to `/{locale}/auth/login`.
+3. **Auth** runs only when needed: protected paths and the login path fetch a session from `{NEXT_PUBLIC_API_URL}/api/auth/get-session`. Public home / sign-up / forgot-password skip the network call.
+4. Unauthenticated users on protected routes redirect to `/{locale}/auth/login`.
 
 See [`src/middleware.ts`](../src/middleware.ts) and [`src/middlewares/auth.ts`](../src/middlewares/auth.ts).
 
@@ -110,9 +110,10 @@ Local Docker under [`infra/`](../infra/README.md): host `pnpm build:docker` (Tur
 
 - Set `NEXT_PUBLIC_API_URL` to your NestJS production domain
 - Set `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_URL` to your Next.js frontend domain
-- Unset all `NEXT_PUBLIC_USE_MOCK_*` flags
-- Set `NEXT_PUBLIC_SENTRY_DSN` and verify [`sentry.client.config.ts`](../sentry.client.config.ts) loads in production
-- Optional analytics: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID`
+- Unset all `NEXT_PUBLIC_USE_MOCK_*` / `NEXT_PUBLIC_DEV_*` flags
+- Set `NEXT_PUBLIC_SENTRY_DSN` to enable Sentry via [`instrumentation.ts`](../instrumentation.ts) and [`src/instrumentation-client.ts`](../src/instrumentation-client.ts)
+- Optional analytics: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID` (loaded by `AnalyticsProvider`)
+- Use Node.js 22+ (`engines` / `.nvmrc`)
 - Run `pnpm test-all` before deploy
 
 ### NestJS backend (external)
