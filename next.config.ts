@@ -1,7 +1,10 @@
-import { NextConfig } from "next";
+import { type NextConfig } from "next";
 
 import createNextIntlPlugin from "next-intl/plugin";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const isDockerBuild = process.env.DOCKER_BUILD === "1";
 const withBundleAnalyzer =
 	process.env.ANALYZE === "true"
@@ -26,10 +29,15 @@ const contentSecurityPolicyReportOnly = [
 
 const nextConfig: NextConfig = {
 	output: "standalone",
+	// Keep standalone output at .next/standalone/server.js even if a parent lockfile exists.
+	outputFileTracingRoot: projectRoot,
 	poweredByHeader: false,
 	reactStrictMode: true,
 	productionBrowserSourceMaps: false,
 	compress: true,
+	images: {
+		formats: ["image/avif", "image/webp"],
+	},
 	compiler: {
 		removeConsole:
 			process.env.NODE_ENV === "production"

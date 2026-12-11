@@ -16,7 +16,7 @@ Or step by step:
 pnpm build:docker      # Next.js standalone output (Turbopack)
 pnpm docker:pack       # Docker image (~10–30s)
 pnpm docker:run        # compose up -d
-curl http://localhost:3000
+curl -I http://localhost:3000/robots.txt
 ```
 
 ## Layout
